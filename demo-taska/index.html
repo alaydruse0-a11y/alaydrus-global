@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Management System</title>
+<meta name="theme-color" content="#0F3D2E">
+<style>
+:root{--pri:#0F3D2E;--pri2:#165A43;--btn:#145C46;--btn-l:#E2F0E9;--gold:#BE9650;--gold-l:#FFF4DC;--bg:#F7F4EC;--ln:#E8E2D3;
+--tx:#1E2B45;--tx2:#667189;--ok:#2F8F6F;--ok-l:#DFF3EA;--rd:#C9484E;--rd-l:#FBE4E4;--am:#B7791F;--am-l:#FFF1D6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;background:none;color:inherit}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{display:none!important}
+.tile{width:112px;height:112px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 40px #0004}
+.capi{width:62%;height:62%;fill:var(--gold);stroke:none}
+#splash{position:fixed;inset:0;background:var(--pri);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .4s}
+#splash h1{color:#fff;letter-spacing:.22em;font-size:19px;margin:26px 0 6px;font-weight:700;text-align:center}
+#splash p{color:var(--gold);letter-spacing:.3em;font-size:12px;margin:0}
+.bar{width:150px;height:4px;border-radius:4px;background:#ffffff22;margin-top:28px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px;animation:ld 1.4s ease forwards}
+@keyframes ld{to{width:100%}}
+#login{min-height:100vh;background:linear-gradient(180deg,var(--pri),var(--pri2));display:flex;align-items:center;justify-content:center;padding:24px}
+.lcard{background:#fff;border-radius:24px;padding:36px 30px;width:100%;max-width:440px;box-shadow:0 20px 60px #0003}
+.lcard .tile{width:64px;height:64px;border-radius:18px;margin:0 auto 14px;box-shadow:none;border:1px solid var(--ln)}
+.lcard h2{font-family:Georgia,"Times New Roman",serif;text-align:center;font-size:26px;line-height:1.15;margin:0;color:var(--pri);text-transform:uppercase}
+.lcard .k{text-align:center;color:var(--gold);letter-spacing:.2em;font-size:12px;font-weight:700;margin:8px 0 22px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px;color:#3A4560}
+.in{width:100%;padding:13px 14px;border:1px solid var(--ln);border-radius:12px;font-size:16px;background:#fff;color:var(--tx)}
+.in:focus{outline:2px solid var(--btn-l);border-color:var(--btn)}
+.bp{width:100%;padding:15px;border-radius:12px;background:var(--btn);color:#fff;font-weight:700;font-size:16px;margin-top:22px}
+.err{color:var(--rd);font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+.demo{margin-top:18px;border-top:1px dashed var(--ln);padding-top:14px;text-align:center;font-size:12px;color:var(--tx2)}
+.demo div{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.demo button{padding:7px 12px;border-radius:20px;background:var(--btn-l);color:var(--pri);font-weight:700;font-size:12px}
+.top{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;display:flex;align-items:center;gap:14px;padding:14px 18px}
+.top b{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{font-size:18px}
+.dr{position:fixed;top:0;bottom:0;left:0;width:300px;max-width:86vw;background:var(--pri);color:#fff;z-index:40;transform:translateX(-102%);transition:transform .25s;display:flex;flex-direction:column}
+.dr.on{transform:none}.scrim{position:fixed;inset:0;background:#0006;z-index:39;display:none}.scrim.on{display:block}
+.dh{display:flex;align-items:center;gap:12px;padding:22px 18px 18px;border-bottom:1px solid #ffffff1a}
+.dh .tile{width:48px;height:48px;border-radius:50%;box-shadow:none}
+.dh .capi{width:60%;height:60%}
+.dh b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase}.dh small{color:var(--gold);letter-spacing:.14em;font-size:10px;text-transform:uppercase}
+.menu{flex:1;overflow:auto;padding:10px 12px}
+.menu .sec{font-size:11px;letter-spacing:.16em;color:#ffffff80;margin:18px 10px 6px;text-transform:uppercase}
+.menu button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;border-radius:12px;color:#ffffffd9;font-size:15px;text-align:left}
+.menu button.on{background:#ffffff1f;color:#fff;box-shadow:inset 4px 0 0 var(--gold);font-weight:600}
+.df{border-top:1px solid #ffffff1a;padding:16px 18px}
+.df b{display:block;font-size:14px}.df small{color:#ffffffa8;font-size:12px}
+.df .ln{display:flex;gap:16px;margin-top:10px;font-size:13px;font-weight:600;color:var(--gold)}.df .ln button{color:var(--gold);padding:0}
+.df .v{color:#ffffff70;font-size:11px;margin-top:8px}
+main{padding:22px 18px 40px;max-width:1240px}
+h1.t{font-size:28px;margin:0;font-weight:800;color:var(--tx)}.sub{color:var(--tx2);margin:6px 0 16px;font-size:15px}
+.qa{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.qa button{display:flex;align-items:center;gap:6px;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:#fff;font-weight:700;font-size:14px}
+.qa button:first-child{background:var(--btn);color:#fff;border-color:var(--btn)}.qa svg.i{width:18px;height:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.st.g:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gold)}
+.st .l{font-size:11px;letter-spacing:.1em;color:var(--tx2);font-weight:700;text-transform:uppercase}
+.st .v{font-size:24px;font-weight:800;margin:8px 0 4px;color:var(--c,var(--tx))}.st small{color:var(--tx2);font-size:12.5px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:14px}.row:last-child{border:0}
+.row small{display:block;color:var(--tx2);font-size:12px;margin-top:2px}
+.av{width:38px;height:38px;border-radius:50%;flex:none;background:var(--btn-l);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:13px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}.who small{display:block;color:var(--tx2);font-size:12px;font-weight:400}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;background:var(--c2,var(--ok-l));color:var(--c,var(--ok));white-space:nowrap}
+.c-rd{--c:var(--rd);--c2:var(--rd-l)}.c-am{--c:var(--am);--c2:var(--am-l)}.c-gy{--c:var(--tx2);--c2:#EEF1F5}.c-bl{--c:var(--pri);--c2:var(--btn-l)}
+.mini{padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;background:var(--btn);color:#fff;white-space:nowrap}.mini.o{background:var(--btn-l);color:var(--pri)}.mini.r{background:var(--rd-l);color:var(--rd)}
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{text-align:left;font-size:11px;letter-spacing:.08em;color:var(--tx2);text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.tb td{padding:11px 8px;border-bottom:1px solid var(--ln);vertical-align:middle;white-space:nowrap}.tb tr:last-child td{border:0}
+.scroll{overflow-x:auto}
+.search{display:flex;gap:10px;margin-bottom:14px}.search .in{flex:1}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px}
+.ac{background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.ac .ph{position:relative;height:120px;background:var(--btn-l)}
+.ac .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ac .ph .big{position:absolute;inset:0;display:grid;place-items:center;font:800 34px/1 Georgia,serif;color:var(--pri)}
+.ac .ph span{position:absolute;left:8px;bottom:8px;background:var(--pri);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px}
+.ac .bd{padding:10px 12px}.ac b{font-size:14px;display:block}.ac small{color:var(--tx2);font-size:12px}
+.ac .r2{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px}
+.ac button{width:100%;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--tx2)}
+.bars i{display:block;width:100%;max-width:46px;border-radius:8px 8px 0 0;background:var(--btn)}
+.tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--ln)}
+.ev{position:relative;padding-bottom:16px}.ev:before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--ok))}
+.ev .tm{font-size:12px;color:var(--tx2);font-weight:600}.ev b{display:block;margin-top:2px}.ev small{color:var(--tx2)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl2{background:#fff;border:1px solid var(--ln);border-left:4px solid var(--c,var(--pri));border-radius:12px;padding:12px}
+.tl2 b{display:block;margin-top:4px;white-space:pre-line}
+.mk{width:72px;padding:9px;border:1px solid var(--ln);border-radius:10px;text-align:center;font-size:16px}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-150%);background:#1E2B45;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;transition:.35s;z-index:60;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+.cols{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:640px){.grid3{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1000px){
+ .dr{transform:none;width:280px}.scrim{display:none!important}
+ #app{padding-left:280px}.top .hb{display:none}
+ main{padding:34px 44px 60px}.cols{grid-template-columns:1fr 1fr}
+ .grid3{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="splash"><div class="tile"><svg class="capi" viewBox="0 0 24 24"><use href="#cap"/></svg></div><h1 id="spn"></h1><p>MANAGEMENT SYSTEM</p><div class="bar"><i></i></div></div>
+
+<section id="login" class="hide">
+ <form class="lcard" onsubmit="doLogin(event)">
+  <div class="tile"><svg class="capi" viewBox="0 0 24 24"><use href="#cap"/></svg></div>
+  <h2 id="lname"></h2>
+  <div class="k">SIGN IN</div>
+  <label>Email</label><input class="in" id="em" type="email" placeholder="name@gmail.com" autocomplete="username">
+  <label>PIN</label><input class="in" id="pin" type="password" inputmode="numeric" placeholder="••••••" autocomplete="current-password">
+  <button class="bp" type="submit">Sign In</button>
+  <div class="err" id="lerr"></div>
+  <div class="demo">Demo accounts (PIN 123456)<div id="demobtns"></div></div>
+ </form>
+</section>
+
+<div id="app" class="hide">
+ <div class="scrim" id="scrim" onclick="drawer(0)"></div>
+ <aside class="dr" id="dr">
+  <div class="dh"><div class="tile"><svg class="capi" viewBox="0 0 24 24"><use href="#cap"/></svg></div><div><b id="dname"></b><small>Management System</small></div></div>
+  <nav class="menu" id="menu"></nav>
+  <div class="df"><b id="uname"></b><small id="urole"></small>
+   <div class="ln"><button onclick="notice()">🔔 Notifications</button></div>
+   <div class="ln"><button onclick="toast('🔐 Change PIN (demo)')">Change PIN</button><button onclick="logout()">Sign out</button></div>
+   <div class="v">Demo version · Sample data</div></div>
+ </aside>
+ <header class="top"><button class="hb" onclick="drawer(1)" aria-label="Menu"><svg class="i"><use href="#menu"/></svg></button><b id="tname"></b><button onclick="notice()" aria-label="Notifications">🔔</button></header>
+ <main id="view"></main>
+</div>
+
+<input type="file" id="cam" accept="image/*" capture="environment" class="hide">
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="inv" viewBox="0 0 24 24"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3"/></symbol>
+ <symbol id="card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7.5" width="18" height="13" rx="2.5"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol>
+ <symbol id="mega" viewBox="0 0 24 24"><path d="M3 10v4h3l7 4.5V5.5L6 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 3.1c0 5.8-8 10.4-8 10.4z"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></symbol>
+ <symbol id="cam" viewBox="0 0 24 24"><path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="cap" viewBox="0 0 24 24"><path d="M12 4L22.5 9 12 14 1.5 9z"/><path d="M6 11.6V15.6C6 17.6 8.7 18.8 12 18.8S18 17.6 18 15.6V11.6L12 14.6z"/><path d="M20.4 9.8h1.2v5.4h-1.2z"/><circle cx="21" cy="16.4" r="1.2"/></symbol>
+</svg>
+
+<script>
+const C=({
+  "type": "taska", "name": "Taska Ilham Kids", "short": "Taska",
+  "owner": "Puan Aminah Yusof", "staffName": "Kak Ila", "parentName": "Puan Liza",
+  "total": 10,
+  "units": ["Infant Room", "Toddler Room", "Preschool Room"],
+  "kids": [
+    {"n": "Aisha Zara", "c": "Infant Room", "pk": "Full Day", "par": "Puan Liza", "id": "TK-201"},
+    {"n": "Hakim Daniel", "c": "Infant Room", "pk": "Half Day", "par": "Encik Farid", "id": "TK-202"},
+    {"n": "Nur Alia", "c": "Toddler Room", "pk": "Full Day", "par": "Puan Hanis", "id": "TK-203"},
+    {"n": "Irfan Syahmi", "c": "Toddler Room", "pk": "Full Day", "par": "Encik Azman", "id": "TK-204"},
+    {"n": "Mia Qistina", "c": "Toddler Room", "pk": "Half Day", "par": "Puan Ros", "id": "TK-205"},
+    {"n": "Adam Zikri", "c": "Preschool Room", "pk": "Full Day", "par": "Encik Rizal", "id": "TK-206"},
+    {"n": "Lina Sofea", "c": "Preschool Room", "pk": "Full Day", "par": "Puan Nadia", "id": "TK-207"},
+    {"n": "Yusuf Haikal", "c": "Preschool Room", "pk": "Half Day", "par": "Encik Zul", "id": "TK-208"},
+    {"n": "Sara Dhiya", "c": "Infant Room", "pk": "Full Day", "par": "Puan Aina", "id": "TK-209"},
+    {"n": "Ryan Qayyum", "c": "Toddler Room", "pk": "Half Day", "par": "Encik Hafiz", "id": "TK-210"}
+  ],
+  "fees": [
+    {"k": 0, "a": 650, "s": "Paid", "d": "4 Dec"},
+    {"k": 1, "a": 450, "s": "Overdue"},
+    {"k": 2, "a": 650, "s": "Paid", "d": "3 Dec"},
+    {"k": 3, "a": 650, "s": "Proof"},
+    {"k": 4, "a": 450, "s": "Paid", "d": "2 Dec", "late": 20},
+    {"k": 5, "a": 650, "s": "Paid", "d": "1 Dec"},
+    {"k": 6, "a": 650, "s": "Unpaid"},
+    {"k": 7, "a": 450, "s": "Overdue", "late": 10},
+    {"k": 8, "a": 650, "s": "Paid", "d": "3 Dec"},
+    {"k": 9, "a": 450, "s": "Proof", "late": 10}
+  ],
+  "dash": {"inv": 5700, "coll": 3050, "out": 2650, "outN": 5, "paid": 5, "abs": 2, "late": 3, "picked": 7, "payroll": 13900},
+  "staff": [
+    ["Puan Aminah Yusof", "Owner · Director", 3800],
+    ["Kak Ila", "Caregiver · Infant Room", 2300],
+    ["Kak Nina", "Caregiver · Toddler Room", 2300],
+    ["Kak Sue", "Caregiver · Preschool Room", 2100],
+    ["Pak Lan", "Cook", 1700],
+    ["Puan Laila", "Admin", 1700]
+  ],
+  "leave": [
+    {"n": "Kak Nina", "t": "Annual leave", "d": "22 – 23 Dec", "s": "Pending"},
+    {"n": "Pak Lan", "t": "Medical leave", "d": "16 Dec", "s": "Approved"},
+    {"n": "Kak Sue", "t": "Emergency leave", "d": "10 Dec", "s": "Approved"}
+  ],
+  "att": [
+    {"in": "7:45 am", "out": "5:30 pm"},
+    {"in": "7:30 am"},
+    {"in": "8:05 am", "out": "6:20 pm", "late": 20},
+    {"in": "7:40 am"},
+    {"in": "7:55 am", "out": "12:30 pm"},
+    {"in": "7:48 am", "out": "5:15 pm"}
+  ],
+  "res": [],
+  "care": [
+    [0, "Full", "180 ml", "1h 30m", "2", "36.8", 0],
+    [1, "Half", "120 ml", "2h 00m", "1", "37.5", 0],
+    [2, "Full", "150 ml", "1h 45m", "3", "36.6", 0],
+    [3, "Full", "180 ml", "1h 00m", "2", "36.9", 0],
+    [4, "Half", "100 ml", "2h 15m", "1", "36.7", 0],
+    [5, "Full", "200 ml", "1h 00m", "2", "36.5", 0]
+  ],
+  "ann": [
+    ["Christmas party · Fri, 25 Dec", "Children dress in red and green. Parents are welcome from 10:00 am.", "Event"],
+    ["Centre holiday · 21 Dec – 1 Jan", "The centre is closed for the year-end break.", "Holiday"],
+    ["Fees for January 2027", "Invoices will be sent on 1 Jan. Please pay by 7 Jan.", "Fees"]
+  ],
+  "cats": [["Food"], ["Milk & diapers"], ["Supplies"], ["Utilities"]],
+  "exp": [
+    {"c": "Food", "d": "Groceries: meat, fish & vegetables (weekly)", "a": 420, "t": "12 Dec", "r": 1},
+    {"c": "Milk & diapers", "d": "Formula milk & diapers", "a": 480, "t": "10 Dec", "r": 1},
+    {"c": "Supplies", "d": "Art supplies & toys", "a": 420, "t": "8 Dec", "r": 1},
+    {"c": "Food", "d": "Dry goods & rice", "a": 560, "t": "5 Dec", "r": 1},
+    {"c": "Utilities", "d": "Electricity & water bill", "a": 650, "t": "4 Dec", "r": 0},
+    {"c": "Food", "d": "Groceries: meat, fish & vegetables (weekly)", "a": 600, "t": "3 Dec", "r": 1},
+    {"c": "Milk & diapers", "d": "Disposable diapers", "a": 480, "t": "2 Dec", "r": 1}
+  ],
+  "rep": [["Jul", 4200], ["Aug", 4600], ["Sep", 4850], ["Oct", 5100], ["Nov", 5350], ["Dec", 3050]],
+  "day": [
+    ["7:42 am", "Arrived", "Snapped by caregiver", "", 1],
+    ["9:00 am", "Circle time", "Sang nursery rhymes", "var(--gold)", 0],
+    ["10:00 am", "Snack time", "Ate everything", "var(--pri)", 0],
+    ["11:30 am", "Outdoor play", "Played in the garden", "var(--gold)", 0],
+    ["12:31 pm", "Picked up", "By father · on time", "", 2]
+  ]
+});
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const rm=n=>"RM "+Number(n).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+const ico=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+const ini=n=>n.split(" ").map(w=>w[0]).slice(0,2).join("");
+const av=k=>`<span class="av">${ini(k.n)}</span>`;
+const T=C.type==="taska", KIDS_=T?"Children":"Students", KID=T?"child":"student";
+let user=store.get("u",null), page="", snaps={}, FEES=C.fees.map(x=>({...x})), EXP=C.exp.map(x=>({...x})), LEAVE=C.leave.map(x=>({...x})), expImg=false;
+
+const ACC={owner:{e:"owner@demo.my",n:C.owner,r:"Owner · Administrator"},staff:{e:T?"caregiver@demo.my":"teacher@demo.my",n:C.staffName,r:(T?"Caregiver":"Class Teacher")+" · "+C.kids[1].c},parent:{e:"parent@demo.my",n:C.parentName,r:"Parent · "+C.kids[0].n}};
+const MENUS={
+ owner:[["dash","grid","Dashboard"],["kids","users",KIDS_],["att","cal","Attendance"],T?["care","heart","Daily Care"]:["res","award","Results"],["fees","inv","Fees & Invoices"],["rcpt","card","Receipts"],["ann","mega","Announcements"],
+  ["-","Finance"],["exp","wallet","Expenses"],["rep","chart","Collection Report"],["-","HR"],["staff","users","Staff"],["pay","inv","Payroll"],["leave","clock","Leave"]],
+ staff:[["att","cam","Snap Check-in"],T?["care","heart","Daily Care"]:["marks","award","Key in Marks"],["ann","mega","Announcements"],["-","My HR"],["myleave","clock","Apply Leave"],["slip","file","My Payslip"]],
+ parent:[["today","star","My Child Today"],T?["report","heart","Daily Report"]:["pres","award","Results"],["pfees","card","Fees & Receipts"],["ann","mega","Announcements"]]};
+
+function boot(){
+ document.title=C.name; $("#spn").textContent=C.name.toUpperCase(); $("#lname").textContent=C.name; $("#dname").textContent=C.name; $("#tname").textContent=C.name;
+ $("#demobtns").innerHTML=Object.entries(ACC).map(([k,a])=>`<button type="button" onclick="fill('${k}')">${k==="owner"?"Owner":k==="staff"?(T?"Caregiver":"Teacher"):"Parent"}</button>`).join("");
+ setTimeout(()=>{$("#splash").style.opacity=0;setTimeout(()=>{$("#splash").classList.add("hide");user&&ACC[user]?enter():$("#login").classList.remove("hide")},400)},1500);
+}
+function fill(k){$("#em").value=ACC[k].e;$("#pin").value="123456";$("#lerr").textContent=""}
+function doLogin(e){e.preventDefault();const em=$("#em").value.trim().toLowerCase(),p=$("#pin").value.trim();
+ const k=Object.keys(ACC).find(k=>ACC[k].e===em);
+ if(!k||p!=="123456"){$("#lerr").textContent="Email or PIN is incorrect.";return}
+ user=k;store.set("u",k);$("#login").classList.add("hide");enter()}
+function logout(){store.del("u");user=null;drawer(0);$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#pin").value=""}
+function enter(){$("#app").classList.remove("hide");$("#uname").textContent=ACC[user].n;$("#urole").textContent=ACC[user].r;go(MENUS[user][0][0])}
+function go(p){page=p;drawer(0);
+ $("#menu").innerHTML=MENUS[user].map(m=>m[0]==="-"?`<div class="sec">${m[1]}</div>`:`<button class="${m[0]===p?"on":""}" onclick="go('${m[0]}')">${ico(m[1])}${m[2]}</button>`).join("");
+ $("#view").innerHTML=(V[p]||V.dash)();scrollTo(0,0)}
+const re=()=>{$("#view").innerHTML=(V[page]||V.dash)()};
+function drawer(o){$("#dr").classList.toggle("on",!!o);$("#scrim").classList.toggle("on",!!o)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function notice(){drawer(0);toast("🔔 Push notifications are part of the full system")}
+
+const st=(l,v,s,c,g)=>`<div class="st ${g?"g":""}" style="${c?`--c:${c}`:""}"><div class="l">${l}</div><div class="v">${v}</div><small>${s}</small></div>`;
+const chipS=s=>s==="Paid"?`<span class="chip">Paid</span>`:s==="Proof"?`<span class="chip c-am">Proof uploaded</span>`:s==="Overdue"?`<span class="chip c-rd">Overdue</span>`:`<span class="chip c-gy">Unpaid</span>`;
+const expT=()=>EXP.reduce((a,e)=>a+e.a,0);
+
+const V={
+ dash:()=>{const out=FEES.filter(f=>f.s!=="Paid");return `<h1 class="t">Dashboard</h1><p class="sub">Hi ${C.owner.split(" ").slice(0,2).join(" ")}! Here is the ${C.short} summary for December 2026.</p>
+ <div class="qa"><button onclick="go('kids')">${ico("plus")} ${T?"Child":"Student"}</button><button onclick="go('fees')">${ico("plus")} Invoice</button><button onclick="go('rcpt')">${ico("plus")} Receipt</button></div>
+ <div class="stats">${st("Fees invoiced",rm(C.dash.inv),"December invoices issued","",1)}${st("Collected this month",rm(C.dash.coll),`${C.dash.paid} of ${C.total} paid`,"var(--ok)",1)}
+ ${st("Outstanding",rm(C.dash.out),`${C.dash.outN} ${KIDS_.toLowerCase()} not paid`,"var(--rd)",1)}${st("Present today",`${C.total-C.dash.abs} / ${C.total}`,`${C.dash.abs} absent`,"")}
+ ${st("Receipts to verify",FEES.filter(f=>f.s==="Proof").length,"Parents uploaded proof","var(--am)")}${st("Late pickups",C.dash.late,"Added to next invoice","")}
+ ${st("Expenses",rm(expT()),"Food, supplies & utilities","")}${st("Staff payroll",rm(C.dash.payroll),`${C.staff.length} staff · EPF/SOCSO/EIS`,"")}</div>
+ <div class="cols"><div class="card"><h3>Needs attention <button class="mini o" onclick="go('fees')">View all</button></h3>${out.map(f=>{const k=C.kids[f.k];return `<div class="row"><div class="who">${av(k)}<div>${k.n}<small>${k.c} · ${rm(f.a)}</small></div></div>${chipS(f.s)}</div>`}).join("")}</div>
+ <div class="card"><h3>December balance</h3><div class="row"><span>Fees collected</span><b style="color:var(--ok)">${rm(C.dash.coll)}</b></div><div class="row"><span>Expenses</span><b style="color:var(--rd)">− ${rm(expT())}</b></div><div class="row"><span>Staff payroll</span><b style="color:var(--rd)">− ${rm(C.dash.payroll)}</b></div><div class="row"><b>Estimated balance</b><b>${rm(C.dash.coll-expT()-C.dash.payroll)}</b></div></div></div>`},
+
+ kids:()=>`<h1 class="t">${KIDS_}</h1><p class="sub">${C.total} active ${KIDS_.toLowerCase()} · ${C.units.join(", ")}</p>
+ <div class="search"><input class="in" placeholder="Search name or ID…" oninput="document.querySelectorAll('#kt tr[data-n]').forEach(r=>r.style.display=r.dataset.n.includes(this.value.toLowerCase())?'':'none')"><button class="mini" onclick="toast('📝 Registration form opened (demo)')">+ Add</button></div>
+ <div class="card scroll"><table class="tb" id="kt"><tr><th>${T?"Child":"Student"}</th><th>ID</th><th>${T?"Room":"Class"}</th><th>Package</th><th>Parent</th></tr>${C.kids.map(k=>`<tr data-n="${k.n.toLowerCase()} ${k.id}"><td><div class="who">${av(k)}<b>${k.n}</b></div></td><td>${k.id}</td><td>${k.c}</td><td>${k.pk}</td><td>${k.par}</td></tr>`).join("")}</table></div>`,
+
+ att:()=>`<h1 class="t">${user==="staff"?"Snap Check-in":"Attendance"}</h1><p class="sub">Photo check-in & pick-up with automatic time stamp · Fri, 18 Dec 2026</p>
+ ${user==="owner"?`<div class="stats">${st("Present",`${C.total-C.dash.abs} / ${C.total}`,`${C.dash.abs} absent`,"var(--ok)")}${st("Picked up",C.dash.picked,"Others still in "+(T?"the centre":"school"),"")}${st("Late pickups",C.dash.late,"Fees added to next invoice","var(--rd)")}${st("Check-in rate","95%","This month","")}</div>`:""}
+ <div class="grid3">${C.kids.slice(0,6).map((k,i)=>{const s=snaps[i]||C.att[i];return `<div class="ac"><div class="ph">${s&&s.img?`<img src="${s.img}" alt="">`:`<div class="big">${ini(k.n)}</div>`}${s&&s.in?`<span>IN ${s.in}</span>`:""}</div><div class="bd"><b>${k.n}</b><small>${k.c} · ${k.pk}</small>
+ <div class="r2"><span>Check-in</span><b>${s&&s.in||"—"}</b></div><div class="r2"><span>Pick-up</span><b style="${s&&s.late?"color:var(--rd)":""}">${s&&s.out||"Still in "+(T?"the centre":"school")}</b></div>${s&&s.late?`<span class="chip c-rd" style="margin-top:6px">${s.late} min late · fee added</span>`:""}
+ ${user==="staff"?`<button class="mini ${s&&s.out?"o":""}" onclick="snap(${i})">${ico("cam")} ${!s||!s.in?"Check-in":!s.out?"Pick-up":"Done ✓"}</button>`:""}</div></div>`}).join("")}</div>
+ ${user==="staff"?`<p class="sub" style="font-size:12px">Demo: photos stay on this device. In the full system they are saved to the school's own Google Drive.</p>`:""}`,
+
+ care:()=>`<h1 class="t">Daily Care</h1><p class="sub">${C.kids[1].c} · Fri, 18 Dec 2026</p>
+ <div class="card scroll"><table class="tb"><tr><th>Child</th><th>Meals</th><th>Milk</th><th>Nap</th><th>Diaper</th><th>Temp (°C)</th><th>Report</th></tr>${C.care.map((r,i)=>{const k=C.kids[r[0]];return `<tr><td><div class="who">${av(k)}<b>${k.n}</b></div></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td style="${parseFloat(r[5])>=37.3?"color:var(--rd);font-weight:700":""}">${r[5]}</td><td>${r[6]?`<span class="chip">Sent</span>`:`<button class="mini" onclick="C.care[${i}][6]=1;re();toast('📨 Report sent to parent')">Send</button>`}</td></tr>`}).join("")}</table></div>
+ <button class="mini" style="padding:12px 18px" onclick="C.care.forEach(r=>r[6]=1);re();toast('📨 All daily reports sent to parents')">Send all reports</button>`,
+
+ res:()=>`<h1 class="t">Results</h1><p class="sub">Term 1 · 2026 · ${C.units[0]}</p><div class="card scroll"><table class="tb"><tr><th>Student</th><th>Malay</th><th>English</th><th>Maths</th><th>Reading</th><th>Average</th><th></th></tr>${C.res.map(r=>{const k=C.kids[r[0]],a=Math.round((r[1]+r[2]+r[3]+r[4])/4);return `<tr><td><div class="who">${av(k)}<b>${k.n}</b></div></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><b>${a}</b></td><td><button class="mini o" onclick="toast('📄 Report card PDF (demo)')">Report card</button></td></tr>`}).join("")}</table></div>
+ <button class="mini" style="padding:12px 18px" onclick="toast('✅ Results published to parents')">Publish results to parents</button>`,
+
+ marks:()=>`<h1 class="t">Key in Marks</h1><p class="sub">Term 1 · Mathematics · ${C.units[0]}</p><div class="card">${C.res.map((r,i)=>{const k=C.kids[r[0]];return `<div class="row"><div class="who">${av(k)}<div>${k.n}<small>${k.c}</small></div></div><input class="mk" type="number" inputmode="numeric" value="${r[3]}" onchange="C.res[${i}][3]=+this.value"></div>`}).join("")}</div>
+ <button class="mini" style="padding:12px 18px" onclick="toast('✅ Marks saved')">Save marks</button>`,
+
+ fees:()=>`<h1 class="t">Fees & Invoices</h1><p class="sub">December 2026 · monthly fee + previous month's late pickup charges</p>
+ <div class="qa"><button onclick="toast('🧾 December invoices generated for ${C.total} ${KIDS_.toLowerCase()} & sent to parents')">${ico("plus")} Generate monthly invoices</button><button onclick="const n=FEES.filter(f=>f.s==='Overdue').length;n?toast('🔔 Reminder sent to '+n+' parents'):toast('No overdue invoices')">Remind overdue</button></div>
+ <div class="card scroll"><table class="tb"><tr><th>${T?"Child":"Student"}</th><th>Invoice</th><th>Package</th><th>Late fee</th><th>Total</th><th>Status</th><th></th></tr>${FEES.map((f,i)=>{const k=C.kids[f.k];return `<tr><td><div class="who">${av(k)}<div><b>${k.n}</b><small>${k.c}</small></div></div></td><td>INV/2026/12-${String(401+i).padStart(4,"0")}</td><td>${k.pk}</td><td>${f.late?rm(f.late):"—"}</td><td><b>${rm(f.a)}</b></td><td>${chipS(f.s)}</td>
+ <td>${f.s==="Proof"?`<button class="mini" onclick="FEES[${i}].s='Paid';re();toast('✅ Verified · receipt sent to parent')">Verify</button>`:f.s==="Paid"?`<button class="mini o" onclick="toast('📄 Receipt R-2026-${String(512+i).padStart(4,"0")} (demo)')">Receipt</button>`:`<button class="mini r" onclick="toast('🔔 Reminder sent to parent')">Remind</button>`}</td></tr>`}).join("")}</table></div>
+ <p class="sub" style="font-size:12px">Fee rates & late pickup charges are set by the ${T?"centre":"school"}.</p>`,
+
+ rcpt:()=>`<h1 class="t">Receipts</h1><p class="sub">Issued automatically after payment is verified</p><div class="card">${FEES.map((f,i)=>({f,i})).filter(x=>x.f.s==="Paid").map(({f,i})=>{const k=C.kids[f.k];return `<div class="row"><div class="who">${av(k)}<div>${k.n}<small>R-2026-${String(512+i).padStart(4,"0")} · ${f.d||"Dec 2026"}</small></div></div><div style="text-align:right"><b>${rm(f.a)}</b><br><button class="mini o" onclick="toast('📄 Receipt PDF (demo)')">PDF</button></div></div>`}).join("")}</div>`,
+
+ ann:()=>`<h1 class="t">Announcements</h1><p class="sub">Sent to parents' phones</p>${user==="owner"?`<div class="card"><h3>New announcement</h3><input class="in" id="at" placeholder="Title"><textarea class="in" id="ab" rows="3" placeholder="Message to parents…" style="margin-top:8px"></textarea><button class="mini" style="margin-top:10px;padding:11px 16px" onclick="if($('#at').value){C.ann.unshift([$('#at').value,$('#ab').value,'New']);re();toast('📣 Sent to all parents')}">Send to all parents</button></div>`:""}
+ ${C.ann.map(a=>`<div class="card"><span class="chip c-bl">${a[2]}</span><h3 style="margin-top:8px">${a[0]}</h3><small style="color:var(--tx2)">${a[1]}</small></div>`).join("")}`,
+
+ exp:()=>`<h1 class="t">Expenses</h1><p class="sub">December 2026 · ${EXP.length} records</p>
+ <div class="stats">${st("Spent this month",rm(expT()),"All categories","var(--rd)",1)}${C.cats.map(c=>st(c[0],rm(EXP.filter(e=>e.c===c[0]).reduce((a,e)=>a+e.a,0)),"This month","")).slice(0,3).join("")}</div>
+ <div class="cols"><div class="card"><h3>Add expense</h3><select class="in" id="ec">${C.cats.map(c=>`<option>${c[0]}</option>`).join("")}</select><input class="in" id="ed" placeholder="Description (e.g. Groceries)" style="margin-top:8px"><input class="in" id="ea" type="number" inputmode="decimal" placeholder="Amount (RM)" style="margin-top:8px">
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="mini o" style="padding:11px 14px" onclick="snapExp()">${ico("cam")} Receipt ${expImg?"✓":""}</button><button class="mini" style="padding:11px 16px;flex:1" onclick="addExp()">Save expense</button></div></div>
+ <div class="card"><h3>Recent</h3>${EXP.slice(0,7).map(e=>`<div class="row"><span>${e.d}<small>${e.c} · ${e.t}${e.r?" · 🧾":""}</small></span><b>${rm(e.a)}</b></div>`).join("")}</div></div>`,
+
+ rep:()=>{const mx=Math.max(...C.rep.map(r=>r[1]));return `<h1 class="t">Collection Report</h1><p class="sub">Monthly fee collection · 2026</p><div class="card"><div class="bars">${C.rep.map(r=>`<div><b style="color:var(--tx);font-size:11px">${(r[1]/1000).toFixed(1)}k</b><i style="height:${Math.round(r[1]/mx*120)}px"></i>${r[0]}</div>`).join("")}</div></div>
+ <div class="card">${C.rep.slice().reverse().slice(0,4).map(r=>`<div class="row"><span>${r[0]} 2026</span><b>${rm(r[1])}</b></div>`).join("")}</div><button class="mini o" style="padding:11px 16px" onclick="toast('📊 Report exported to Excel (demo)')">Export to Excel</button>`},
+
+ staff:()=>`<h1 class="t">Staff</h1><p class="sub">${C.staff.length} staff</p><div class="card">${C.staff.map(s=>`<div class="row"><div class="who"><span class="av">${ini(s[0])}</span><div>${s[0]}<small>${s[1]}</small></div></div><span class="chip">Active</span></div>`).join("")}</div>`,
+
+ pay:()=>`<h1 class="t">Payroll</h1><p class="sub">December 2026 · EPF, SOCSO & EIS calculated automatically</p><div class="card scroll"><table class="tb"><tr><th>Staff</th><th>Basic</th><th>EPF (11%)</th><th>SOCSO</th><th>EIS</th><th>Net pay</th><th></th></tr>${C.staff.map(s=>{const b=s[2],e=Math.round(b*.11),so=Math.round(b*.005*100)/100,ei=Math.round(b*.002*100)/100;return `<tr><td><b>${s[0]}</b><br><small style="color:var(--tx2)">${s[1]}</small></td><td>${rm(b)}</td><td>${rm(e)}</td><td>${rm(so)}</td><td>${rm(ei)}</td><td><b>${rm(b-e-so-ei)}</b></td><td><button class="mini o" onclick="toast('📄 Payslip PDF (demo)')">Payslip</button></td></tr>`}).join("")}</table></div>
+ <button class="mini" style="padding:12px 18px" onclick="toast('✅ Payroll approved · payslips sent to staff')">Approve & send payslips</button><p class="sub" style="font-size:12px">Demo figures. The full system follows the current EPF and SOCSO rate tables.</p>`,
+
+ leave:()=>`<h1 class="t">Leave</h1><p class="sub">Staff leave requests</p><div class="card">${LEAVE.map((l,i)=>`<div class="row"><div>${l.n}<small>${l.t} · ${l.d}</small></div>${l.s==="Pending"?`<div style="display:flex;gap:6px"><button class="mini" onclick="LEAVE[${i}].s='Approved';re();toast('✅ Leave approved · staff notified')">Approve</button><button class="mini r" onclick="LEAVE[${i}].s='Rejected';re()">Reject</button></div>`:`<span class="chip ${l.s==="Rejected"?"c-rd":""}">${l.s}</span>`}</div>`).join("")}</div>`,
+
+ myleave:()=>`<h1 class="t">Apply Leave</h1><p class="sub">Balance: 11 days annual leave</p><div class="card"><label>Type</label><select class="in"><option>Annual leave</option><option>Medical leave</option><option>Emergency leave</option></select><label>Date</label><input class="in" type="date"><label>Reason</label><input class="in" placeholder="Reason"><button class="bp" onclick="toast('📨 Leave submitted · owner notified')">Submit</button></div>`,
+
+ slip:()=>{const s=C.staff[1],b=s[2],e=Math.round(b*.11);return `<h1 class="t">My Payslip</h1><p class="sub">November 2026</p><div class="card"><div class="row"><span>Basic salary</span><b>${rm(b)}</b></div><div class="row"><span>EPF (11%)</span><b>− ${rm(e)}</b></div><div class="row"><span>SOCSO</span><b>− ${rm(b*.005)}</b></div><div class="row"><span>EIS</span><b>− ${rm(b*.002)}</b></div><div class="row"><b>Net pay</b><b>${rm(b-e-b*.007)}</b></div></div><button class="mini o" style="padding:11px 16px" onclick="toast('📄 Payslip PDF (demo)')">Download PDF</button>`},
+
+ today:()=>{const k=C.kids[0];return `<h1 class="t">${k.n.split(" ")[0]}'s day</h1><p class="sub">Fri, 18 Dec 2026 · ${k.c}</p><div class="card tl">${C.day.map(e=>`<div class="ev" style="--c:${e[3]||"var(--ok)"}"><div class="tm">${e[0]}</div><b>${e[1]}</b><small>${e[2]}</small></div>`).join("")}</div>`},
+
+ report:()=>{const k=C.kids[0];return `<h1 class="t">Daily Report</h1><p class="sub">Fri, 18 Dec 2026 · ${k.n}</p><div class="tiles">${[["Meals","Breakfast: all\nLunch: half","var(--gold)"],["Milk","3× · 150 ml","var(--btn)"],["Nap","1h 45m","var(--pri)"],["Diapers","4 changes","var(--btn)"],["Temperature","36.6°C","var(--ok)"],["Mood","Happy 😊","var(--ok)"]].map(t=>`<div class="tl2" style="--c:${t[2]}"><small style="color:var(--tx2);font-weight:700;font-size:11px;letter-spacing:.08em">${t[0].toUpperCase()}</small><b>${t[1]}</b></div>`).join("")}</div>
+ <div class="card" style="margin-top:12px"><h3>Caregiver's note</h3><small>${k.n.split(" ")[0]} joined the group activity today and helped tidy up the toys.</small></div>`},
+
+ pres:()=>{const k=C.kids[0],r=C.res[0];return `<h1 class="t">Results</h1><p class="sub">Term 1 · 2026 · ${k.n}</p><div class="card">${[["Malay",r[1]],["English",r[2]],["Mathematics",r[3]],["Reading & writing",r[4]]].map(s=>`<div class="row"><span>${s[0]}<small>${s[1]} / 100</small></span><span class="chip ${s[1]<80?"c-am":""}">${s[1]>=80?"A":"B"}</span></div>`).join("")}</div><div class="card"><h3>Teacher's comment</h3><small>Confident and reads well. Keep practising reading at home.</small></div><button class="mini" style="padding:12px 18px" onclick="toast('📄 Report card PDF (demo)')">Download report card</button>`},
+
+ pfees:()=>{const f=FEES[0],k=C.kids[0];return `<h1 class="t">Fees & Receipts</h1><p class="sub">${k.n}</p><div class="card"><h3>December 2026 ${chipS(f.s)}</h3><div class="row"><span>${k.pk} package<small>Monthly fee</small></span><b>${rm(f.a-(f.late||0))}</b></div>${f.late?`<div class="row"><span>Late pickup · November<small>Recorded in attendance</small></span><b>${rm(f.late)}</b></div>`:""}<div class="row"><b>Total due</b><b>${rm(f.a)}</b></div>
+ <button class="bp" onclick="toast('📤 Payment proof uploaded · admin notified')">Upload payment proof</button></div><div class="card"><h3>Receipts</h3><div class="row"><span>November 2026<small>R-2026-0412 · paid 4 Nov</small></span><button class="mini o" onclick="toast('📄 Receipt PDF (demo)')">PDF</button></div><div class="row"><span>October 2026<small>R-2026-0351 · paid 3 Oct</small></span><button class="mini o" onclick="toast('📄 Receipt PDF (demo)')">PDF</button></div></div>`}
+};
+
+const cam=$("#cam");let snapFor=null;
+function snap(i){const s=snaps[i]||{};if(s.out)return;snapFor=i;cam.value="";cam.click()}
+function snapExp(){snapFor="exp";cam.value="";cam.click()}
+cam.addEventListener("change",()=>{const f=cam.files[0];if(!f||snapFor===null)return;const id=snapFor;snapFor=null;
+ if(id==="exp"){expImg=true;re();toast("🧾 Receipt attached");return}
+ const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),sc=Math.min(1,500/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+  const t=new Date().toLocaleTimeString("en-MY",{hour:"numeric",minute:"2-digit"}).toLowerCase();
+  const s=snaps[id]||{};if(!s.in){snaps[id]={in:t,img:c.toDataURL("image/jpeg",.7)}}else{s.out=t;s.img=c.toDataURL("image/jpeg",.7);snaps[id]=s}re();
+  toast(`✅ ${C.kids[id].n.split(" ")[0]} ${snaps[id].out?"picked up":"arrived"} · ${t} · parent notified`)};img.src=URL.createObjectURL(f)});
+function addExp(){const a=parseFloat($("#ea").value),d=$("#ed").value.trim();if(!a||!d){toast("Please fill in description & amount");return}
+ EXP.unshift({c:$("#ec").value,d,a,t:new Date().toLocaleDateString("en-MY",{day:"numeric",month:"short"}),r:expImg?1:0});expImg=false;re();toast("✅ Expense saved · dashboard updated")}
+
+boot();
+</script>
+</body>
+</html>
