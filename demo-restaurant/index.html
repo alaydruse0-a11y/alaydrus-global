@@ -3,470 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Restaurant Management System - Demo</title>
-<meta name="theme-color" content="#7A2E1F">
+<title>Rasa Desa Kitchen</title>
+<meta name="theme-color" content="#6B2A1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rasa Desa">
 <style>
-:root{--pri:#7A2E1F;--pri2:#9A3B28;--gold:#D9A441;--bg:#FAF6F0;--card:#fff;--ln:#EAE0D2;--tx:#2A1D17;--tx2:#7B6A5F;--ok:#2F7D4F;--ok-l:#E2F3E8;--rd:#B93A32;--rd-l:#FBE6E3;--am:#9A6A12;--am-l:#FFF1D6;--btn-l:#F5E6DF}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px}
-button,input,select,textarea{font:inherit}
-button{border:0;cursor:pointer;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--pri);color:#fff}
-button.o{background:var(--btn-l);color:var(--pri)}
-button.g{background:var(--ok)}
-button.r{background:var(--rd)}
-button.s{padding:6px 10px;font-size:12px}
+:root{--pri:#6B2A1E;--pri2:#8C3A2A;--btn:#A4412D;--btn-l:#F7E4DD;--gold:#D2A14C;--gold-l:#FFF4DC;--bg:#FBF6F1;--ln:#EEDFD5;
+--tx:#1E2B45;--tx2:#667189;--ok:#2F8F6F;--ok-l:#DFF3EA;--rd:#C9484E;--rd-l:#FBE4E4;--am:#B7791F;--am-l:#FFF1D6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;background:none;color:inherit}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hide{display:none!important}
-input,select{padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:#fff;width:100%}
-label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px;color:#5A4339}
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,var(--pri),var(--pri2))}
-.lcard{background:#fff;border-radius:22px;padding:30px 26px;width:100%;max-width:400px;box-shadow:0 20px 50px #0003}
-.lcard h2{margin:0;font-family:Georgia,serif;color:var(--pri);text-align:center;font-size:22px}
-.lcard .k{text-align:center;color:var(--gold);letter-spacing:.2em;font-size:11px;font-weight:700;margin:6px 0 16px}
-.lcard .bp{width:100%;margin-top:18px;padding:14px}
-.err{color:var(--rd);font-size:13px;text-align:center;min-height:18px;margin-top:8px}
-.demo{margin-top:16px;border-top:1px dashed var(--ln);padding-top:12px;text-align:center;font-size:12px;color:var(--tx2)}
-.demo div{display:flex;gap:8px;justify-content:center;margin-top:8px}
-.demo button{background:var(--btn-l);color:var(--pri);padding:7px 12px;border-radius:18px;font-size:12px}
-header.top{background:var(--pri);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
-header.top b{flex:1;font-size:16px}
-header.top span{font-size:12px;opacity:.85}
-header.top button{background:#ffffff26;padding:7px 11px;font-size:12px}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
-nav.tabs button{background:var(--btn-l);color:var(--pri);white-space:nowrap;padding:8px 12px;font-size:13px}
-nav.tabs button.on{background:var(--pri);color:#fff}
-main{padding:16px;max-width:1100px;margin:0 auto}
-h1.t{font-size:22px;margin:0 0 4px}
-.sub{color:var(--tx2);font-size:13px;margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
-.card h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
-.kpi{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px}
-.kpi .l{font-size:11px;letter-spacing:.08em;color:var(--tx2);font-weight:700;text-transform:uppercase}
-.kpi .v{font-size:20px;font-weight:800;margin-top:6px}
-.kpi small{color:var(--tx2);font-size:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
-.row:last-child{border:0}
+.tile{width:112px;height:112px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 40px #0004}
+.capi{width:62%;height:62%;fill:var(--gold);stroke:none}
+#splash{position:fixed;inset:0;background:var(--pri);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .4s}
+#splash h1{color:#fff;letter-spacing:.22em;font-size:19px;margin:26px 0 6px;font-weight:700;text-align:center}
+#splash p{color:var(--gold);letter-spacing:.3em;font-size:12px;margin:0}
+.bar{width:150px;height:4px;border-radius:4px;background:#ffffff22;margin-top:28px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px;animation:ld 1.4s ease forwards}
+@keyframes ld{to{width:100%}}
+#login{min-height:100vh;background:linear-gradient(180deg,var(--pri),var(--pri2));display:flex;align-items:center;justify-content:center;padding:24px}
+.lcard{background:#fff;border-radius:24px;padding:36px 30px;width:100%;max-width:440px;box-shadow:0 20px 60px #0003}
+.lcard .tile{width:64px;height:64px;border-radius:18px;margin:0 auto 14px;box-shadow:none;border:1px solid var(--ln)}
+.lcard h2{font-family:Georgia,"Times New Roman",serif;text-align:center;font-size:26px;line-height:1.15;margin:0;color:var(--pri);text-transform:uppercase}
+.lcard .k{text-align:center;color:var(--gold);letter-spacing:.2em;font-size:12px;font-weight:700;margin:8px 0 22px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px;color:#3A4560}
+.in{width:100%;padding:13px 14px;border:1px solid var(--ln);border-radius:12px;font-size:16px;background:#fff;color:var(--tx)}
+.in:focus{outline:2px solid var(--btn-l);border-color:var(--btn)}
+.bp{width:100%;padding:15px;border-radius:12px;background:var(--btn);color:#fff;font-weight:700;font-size:16px;margin-top:22px}
+.err{color:var(--rd);font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+.demo{margin-top:18px;border-top:1px dashed var(--ln);padding-top:14px;text-align:center;font-size:12px;color:var(--tx2)}
+.demo div{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.demo button{padding:7px 12px;border-radius:20px;background:var(--btn-l);color:var(--pri);font-weight:700;font-size:12px}
+.top{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;display:flex;align-items:center;gap:14px;padding:14px 18px}
+.top b{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{font-size:18px}
+.dr{position:fixed;top:0;bottom:0;left:0;width:300px;max-width:86vw;background:var(--pri);color:#fff;z-index:40;transform:translateX(-102%);transition:transform .25s;display:flex;flex-direction:column}
+.dr.on{transform:none}.scrim{position:fixed;inset:0;background:#0006;z-index:39;display:none}.scrim.on{display:block}
+.dh{display:flex;align-items:center;gap:12px;padding:22px 18px 18px;border-bottom:1px solid #ffffff1a}
+.dh .tile{width:48px;height:48px;border-radius:50%;box-shadow:none}
+.dh .capi{width:60%;height:60%}
+.dh b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase}.dh small{color:var(--gold);letter-spacing:.14em;font-size:10px;text-transform:uppercase}
+.menu{flex:1;overflow:auto;padding:10px 12px}
+.menu .sec{font-size:11px;letter-spacing:.16em;color:#ffffff80;margin:18px 10px 6px;text-transform:uppercase}
+.menu button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;border-radius:12px;color:#ffffffd9;font-size:15px;text-align:left}
+.menu button.on{background:#ffffff1f;color:#fff;box-shadow:inset 4px 0 0 var(--gold);font-weight:600}
+.df{border-top:1px solid #ffffff1a;padding:16px 18px}
+.df b{display:block;font-size:14px}.df small{color:#ffffffa8;font-size:12px}
+.df .ln{display:flex;gap:16px;margin-top:10px;font-size:13px;font-weight:600;color:var(--gold)}.df .ln button{color:var(--gold);padding:0}
+.df .v{color:#ffffff70;font-size:11px;margin-top:8px}
+main{padding:22px 18px 40px;max-width:1240px}
+h1.t{font-size:28px;margin:0;font-weight:800;color:var(--tx)}.sub{color:var(--tx2);margin:6px 0 16px;font-size:15px}
+.qa{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.qa button{display:flex;align-items:center;gap:6px;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:#fff;font-weight:700;font-size:14px}
+.qa button:first-child{background:var(--btn);color:#fff;border-color:var(--btn)}.qa svg.i{width:18px;height:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.st.g:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gold)}
+.st .l{font-size:11px;letter-spacing:.1em;color:var(--tx2);font-weight:700;text-transform:uppercase}
+.st .v{font-size:24px;font-weight:800;margin:8px 0 4px;color:var(--c,var(--tx))}.st small{color:var(--tx2);font-size:12.5px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:14px}.row:last-child{border:0}
 .row small{display:block;color:var(--tx2);font-size:12px;margin-top:2px}
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;letter-spacing:.06em;color:var(--tx2);text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}
-td{padding:9px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}
-tr:last-child td{border:0}
-.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:14px;background:var(--ok-l);color:var(--ok);white-space:nowrap}
-.chip.r{background:var(--rd-l);color:var(--rd)}
-.chip.a{background:var(--am-l);color:var(--am)}
-.chip.n{background:#EEF1F5;color:var(--tx2)}
-.selfie{width:34px;height:34px;border-radius:50%;background:var(--btn-l);display:inline-grid;place-items:center;font-size:11px;color:var(--pri);font-weight:800;vertical-align:middle}
-.qr{width:150px;height:150px;margin:10px auto;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:10px;background:#fff;border:1px solid var(--ln);border-radius:12px}
-.qr i{background:var(--pri);border-radius:2px}
-.qr i.w{background:transparent}
-.big{text-align:center;padding:18px 0}
-.big .clock{font-size:34px;font-weight:800;color:var(--pri)}
-.stack{display:flex;flex-direction:column;gap:10px}
-.two{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
-#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-150%);background:#2A1D17;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;transition:.3s;z-index:60;max-width:92vw}
-#toast.on{transform:translate(-50%,0)}
-#slip{display:none}
-@media print{
- body *{visibility:hidden}
- #slip,#slip *{visibility:visible}
- #slip{display:block;position:absolute;left:0;top:0;width:100%;padding:20px;background:#fff;color:#000}
+.av{width:38px;height:38px;border-radius:50%;flex:none;background:var(--btn-l);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:13px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}.who small{display:block;color:var(--tx2);font-size:12px;font-weight:400}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;background:var(--c2,var(--ok-l));color:var(--c,var(--ok));white-space:nowrap}
+.c-rd{--c:var(--rd);--c2:var(--rd-l)}.c-am{--c:var(--am);--c2:var(--am-l)}.c-gy{--c:var(--tx2);--c2:#EEF1F5}.c-bl{--c:var(--pri);--c2:var(--btn-l)}
+.mini{padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;background:var(--btn);color:#fff;white-space:nowrap}.mini.o{background:var(--btn-l);color:var(--pri)}.mini.r{background:var(--rd-l);color:var(--rd)}
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{text-align:left;font-size:11px;letter-spacing:.08em;color:var(--tx2);text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.tb td{padding:11px 8px;border-bottom:1px solid var(--ln);vertical-align:middle;white-space:nowrap}.tb tr:last-child td{border:0}
+.scroll{overflow-x:auto}
+.search{display:flex;gap:10px;margin-bottom:14px}.search .in{flex:1}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px}
+.ac{background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.ac .ph{position:relative;height:120px;background:var(--btn-l)}
+.ac .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ac .ph .big{position:absolute;inset:0;display:grid;place-items:center;font:800 34px/1 Georgia,serif;color:var(--pri)}
+.ac .ph span{position:absolute;left:8px;bottom:8px;background:var(--pri);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px}
+.ac .bd{padding:10px 12px}.ac b{font-size:14px;display:block}.ac small{color:var(--tx2);font-size:12px}
+.ac .r2{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px}
+.ac button{width:100%;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--tx2)}
+.bars i{display:block;width:100%;max-width:46px;border-radius:8px 8px 0 0;background:var(--btn)}
+.tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--ln)}
+.ev{position:relative;padding-bottom:16px}.ev:before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--ok))}
+.ev .tm{font-size:12px;color:var(--tx2);font-weight:600}.ev b{display:block;margin-top:2px}.ev small{color:var(--tx2)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl2{background:#fff;border:1px solid var(--ln);border-left:4px solid var(--c,var(--pri));border-radius:12px;padding:12px}
+.tl2 b{display:block;margin-top:4px;white-space:pre-line}
+.mk{width:72px;padding:9px;border:1px solid var(--ln);border-radius:10px;text-align:center;font-size:16px}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-150%);background:#1E2B45;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;transition:.35s;z-index:60;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+.cols{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:640px){.grid3{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1000px){
+ .dr{transform:none;width:280px}.scrim{display:none!important}
+ #app{padding-left:280px}.top .hb{display:none}
+ main{padding:34px 44px 60px}.cols{grid-template-columns:1fr 1fr}
+ .grid3{grid-template-columns:repeat(3,1fr)}
 }
+
+.mark{font-family:Georgia,serif;font-weight:700;font-size:40px;color:var(--pri);letter-spacing:1px}.mark.sm{font-size:20px}
+.hb{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:10px;background:#ffffff1f}.hbt{font-size:13px;font-weight:700}
+.locbar{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px}.locbar button{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--ln);background:#fff;font-size:13px;font-weight:700;color:var(--tx2)}.locbar button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.f2{display:grid;grid-template-columns:1fr;gap:0 14px}@media(min-width:640px){.f2{grid-template-columns:1fr 1fr}}
+select.in{appearance:auto}
+@media (max-width:639px){.st .v{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="tile"><span class="mark">RD</span></div><h1 id="spn"></h1><p>MANAGEMENT SYSTEM</p><div class="bar"><i></i></div></div>
 
-<section id="login">
+<section id="login" class="hide">
  <form class="lcard" onsubmit="doLogin(event)">
-  <h2 id="lname">Kedai Makan Contoh</h2>
-  <div class="k">MANAGEMENT SYSTEM</div>
-  <label>Email</label>
-  <input id="em" type="email" placeholder="name@email.com" autocomplete="username">
-  <label>PIN</label>
-  <input id="pin" type="password" inputmode="numeric" placeholder="••••••" autocomplete="current-password">
+  <div class="tile"><span class="mark sm">RD</span></div>
+  <h2 id="lname"></h2>
+  <div class="k">SIGN IN</div>
+  <label>Email</label><input class="in" id="em" type="email" placeholder="name@gmail.com" autocomplete="username">
+  <label>PIN</label><input class="in" id="pin" type="password" inputmode="numeric" placeholder="••••••" autocomplete="current-password">
   <button class="bp" type="submit">Sign In</button>
   <div class="err" id="lerr"></div>
-  <div class="demo">Demo accounts (PIN 123456)
-   <div>
-    <button type="button" onclick="fill('owner')">Owner</button>
-    <button type="button" onclick="fill('staff')">Staff</button>
-   </div>
-  </div>
+  <div class="demo">Demo accounts (PIN 123456)<div id="demobtns"></div></div>
  </form>
 </section>
 
 <div id="app" class="hide">
- <header class="top">
-  <b id="bizname"></b>
-  <span id="whoami"></span>
-  <button onclick="logout()">Sign out</button>
- </header>
- <nav class="tabs" id="tabs"></nav>
+ <div class="scrim" id="scrim" onclick="drawer(0)"></div>
+ <aside class="dr" id="dr">
+  <div class="dh"><div class="tile"><span class="mark sm">RD</span></div><div><b id="dname"></b><small>Management System</small></div></div>
+  <nav class="menu" id="nav"></nav>
+  <div class="df"><b id="uname"></b><small id="urole"></small>
+   <div class="ln"><button onclick="toast('🔐 Change PIN (demo)')">Change PIN</button><button onclick="logout()">Sign out</button></div>
+   <div class="v">Demo version · Sample data</div></div>
+ </aside>
+ <header class="top"><button class="hb" onclick="drawer(1)" aria-label="Menu"><svg class="i"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hbt">Menu</span></button><b id="tname"></b><button onclick="toast('🔔 Phone notifications are an add-on')" aria-label="Notifications">🔔</button></header>
  <main id="view"></main>
 </div>
 
+<div class="modal" id="mod" onclick="if(event.target===this)closeM()"><div id="modc"></div></div>
 <input type="file" id="cam" accept="image/*" capture="user" class="hide">
-<div id="slip"></div>
-<div id="toast"></div>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="inv" viewBox="0 0 24 24"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3"/></symbol>
+ <symbol id="card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7.5" width="18" height="13" rx="2.5"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol>
+ <symbol id="mega" viewBox="0 0 24 24"><path d="M3 10v4h3l7 4.5V5.5L6 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 3.1c0 5.8-8 10.4-8 10.4z"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></symbol>
+ <symbol id="cam" viewBox="0 0 24 24"><path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="cap" viewBox="0 0 24 24"><path d="M12 4L22.5 9 12 14 1.5 9z"/><path d="M6 11.6V15.6C6 17.6 8.7 18.8 12 18.8S18 17.6 18 15.6V11.6L12 14.6z"/><path d="M20.4 9.8h1.2v5.4h-1.2z"/><circle cx="21" cy="16.4" r="1.2"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+ <symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h1M12 11h1M15 11h1M8.5 14.5h1M12 14.5h1M15 14.5h1M8.5 18h1M12 18h4"/></symbol>
+ <symbol id="cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+ <symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.5M17 20h4M20 17v3"/></symbol>
+</svg>
 
 <script>
-/* ============ SAMPLE DATA (fictional, for demo only) ============ */
-const BIZ = "Kedai Makan Contoh";
-const LOCS = ["Main Outlet","Central Kitchen","New Outlet (opens Jan 2027)"];
-const PERIOD = "1 - 14 Dec 2026";
-const LATE_AFTER = 600;   // 10:00 am in minutes
-const LATE_GRACE = 5;     // minutes
-const LATE_FINE = 10;     // RM per late day
-const STD_MIN = 480;      // standard 8 hours worked
+{
+const NAME="Rasa Desa Kitchen";
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const rm=n=>"RM "+Number(n).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+const ico=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+const ini=n=>`<span class="av">${n.split(" ").map(w=>w[0]).slice(0,2).join("")}</span>`;
+const st=(l,v,s,c,g)=>`<div class="st ${g?"g":""}" style="${c?`--c:${c}`:""}"><div class="l">${l}</div><div class="v">${v}</div><small>${s}</small></div>`;
+const LOC=["Main Outlet","Central Kitchen","New Outlet"];
+let loc="All", user=store.get("rd_u",null), page="";
 
-const STAFF = [
- {id:"S01",n:"Amir Hakim",    loc:"Main Outlet",   type:"Daily",   rate:70,   adv:100},
- {id:"S02",n:"Lina Ramli",    loc:"Main Outlet",   type:"Daily",   rate:65,   adv:0},
- {id:"S03",n:"Razak Omar",    loc:"Central Kitchen",type:"Daily",  rate:75,   adv:150},
- {id:"S04",n:"Farid Yusof",   loc:"New Outlet (opens Jan 2027)",type:"Daily",rate:60,adv:0},
- {id:"S05",n:"Nora Idris",    loc:"Main Outlet",   type:"Daily",   rate:65,   adv:0},
- {id:"S06",n:"Ahmad Zaki",    loc:"Main Outlet",   type:"Monthly", rate:2400, adv:200},
- {id:"S07",n:"Siti Aisyah",   loc:"Central Kitchen",type:"Monthly",rate:1900, adv:0},
- {id:"S08",n:"Hafiz Kamal",   loc:"Central Kitchen",type:"Monthly",rate:1800, adv:0},
- {id:"S09",n:"Ros Salleh",    loc:"New Outlet (opens Jan 2027)",type:"Monthly",rate:1700,adv:0},
- {id:"S10",n:"Dina Azlan",    loc:"Main Outlet",   type:"Monthly", rate:1750, adv:0}
-];
+/* staff: name, role, location, pay type (D=daily, M=monthly), rate, days worked, OT hours, late days, advance */
+const STAFF=[
+ ["Hafiz Rahman","Head Cook",1,"M",2800,26,6,0,0],["Liyana Zahari","Outlet Supervisor",0,"M",2400,26,5,0,0],
+ ["Siti Aminah","Cashier",0,"D",90,24,4,2,100],["Faiz Ismail","Cook",0,"D",95,25,8,1,0],["Nurul Ain","Waitress",0,"D",80,22,0,3,50],
+ ["Azlan Musa","Waiter",0,"D",80,24,2,0,0],["Rosnah Salleh","Kitchen Helper",1,"D",85,25,10,1,0],["Amir Hakim","Prep Cook",1,"D",85,23,3,2,200],
+ ["Danish Irfan","Kitchen Helper",1,"D",80,20,0,0,0],["Farah Nadia","Outlet Supervisor",2,"M",2300,0,0,0,0]];
+const LATE_FINE=10, GRACE=5;
+function pay(s){const [n,r,l,t,rate,d,ot,late,adv]=s;const basic=t==="D"?rate*d:rate;const hr=t==="D"?rate/8:rate/26/8;const otp=ot*hr*1.5;const gross=basic+otp;
+ const epf=Math.round(gross*.11),socso=+(gross*.005).toFixed(2),eis=+(gross*.002).toFixed(2),lf=late*LATE_FINE;
+ return {basic,otp,gross,epf,socso,eis,lf,adv,net:gross-epf-socso-eis-lf-adv,hr}}
 
-let LEAVE = [
- {id:1,sid:"S02",type:"Annual leave",  from:"22 Dec",to:"23 Dec",days:2,s:"Pending"},
- {id:2,sid:"S06",type:"Medical leave", from:"16 Dec",to:"16 Dec",days:1,s:"Approved"},
- {id:3,sid:"S08",type:"Emergency leave",from:"10 Dec",to:"10 Dec",days:1,s:"Approved"}
-];
+/* sales last 7 days per location: [cash, QR, e-wallet, delivery] */
+const DAYS=["9 Dec","10 Dec","11 Dec","12 Dec","13 Dec","14 Dec","15 Dec"];
+const SALES=DAYS.map((d,i)=>({d,m:[[820+i*35,610+i*20,240+i*12,430+(i%3)*60]],c:[[0,0,0,0]],k:[[0,0,0,0]]}));
+const S2=[{d:"Wholesale to outlets",a:4200}];
+let SAL=store.get("rd_sales",[]);
+const daySales=i=>SALES[i].m[0].reduce((a,b)=>a+b,0);
+let EXP=[{l:0,c:"Ingredients",d:"Ayam, ikan & sayur — Pasar Pontian",a:1240,t:"14 Dec",r:1},{l:1,c:"Ingredients",d:"Beras 10 karung (Central Kitchen)",a:980,t:"13 Dec",r:1},{l:0,c:"Utilities",d:"Bil elektrik — Main Outlet",a:860,t:"12 Dec",r:0},{l:1,c:"Gas",d:"Tong gas 4 unit",a:340,t:"12 Dec",r:1},{l:0,c:"Packaging",d:"Bekas bungkus & plastik",a:210,t:"11 Dec",r:1},{l:2,c:"Renovation",d:"Deposit perabot outlet baru",a:5000,t:"10 Dec",r:1},{l:0,c:"Petty cash",d:"Ais, sabun & tisu",a:95,t:"10 Dec",r:1},{l:1,c:"Ingredients",d:"Minyak masak 17kg × 3",a:255,t:"9 Dec",r:1}];
+const BILLS=[{s:"Syarikat Ayam Segar",d:"Chicken supply · week 50",a:2860,due:"20 Dec",st:"Unpaid"},{s:"Beras Mewah Trading",d:"Rice & dry goods",a:1450,due:"18 Dec",st:"Unpaid"},{s:"Kedai Runcit Hj Ali",d:"Spices & sauces",a:620,due:"10 Dec",st:"Overdue"},{s:"Tenaga Nasional",d:"Electricity · Nov",a:1310,due:"5 Dec",st:"Paid"}];
+let LEAVE=[{n:"Nurul Ain",t:"Annual leave",d:"22 – 23 Dec",s:"Pending"},{n:"Rosnah Salleh",t:"Medical leave",d:"15 Dec",s:"Approved"},{n:"Azlan Musa",t:"Emergency leave",d:"11 Dec",s:"Approved"}];
+const ATT=[[2,"9:58 am",0],[3,"10:07 am",7],[4,"10:12 am",12],[5,"9:51 am",0],[1,"9:40 am",0],[0,"6:55 am",0],[6,"7:09 am",9],[7,"6:58 am",0],[8,"7:02 am",2]];
+/* ingredients: name, unit, price per unit */
+let ING=store.get("rd_ing",null)||[["Chicken","kg",9.5],["Rice","kg",3.2],["Cooking oil","L",6.5],["Coconut milk","L",10],["Egg","pc",0.45],["Cucumber","kg",4],["Sambal paste","kg",12],["Anchovies","kg",28],["Peanuts","kg",14],["Yellow noodles","kg",3.5],["Choy sum","kg",6],["Tea dust","kg",20],["Condensed milk","kg",9],["Sugar","kg",2.85],["Chili sauce","kg",8]];
+const REC=[{n:"Nasi Ayam",p:9,i:[[0,.18],[1,.12],[2,.02],[5,.03],[14,.03]]},{n:"Nasi Lemak Ayam",p:11,i:[[1,.12],[3,.04],[0,.15],[6,.05],[7,.01],[8,.01],[4,.5],[2,.03],[5,.02]]},{n:"Mee Goreng Mamak",p:8,i:[[9,.2],[4,1],[2,.02],[6,.03],[10,.05]]},{n:"Teh Tarik",p:2.8,o:.2,i:[[11,.01],[12,.04],[13,.01]]}];
+let OTHER=0.8, TARGET=35;
+const ROSTER=[["Siti Aminah","M","M","M","Off","E","E","M"],["Faiz Ismail","E","E","Off","M","M","M","E"],["Nurul Ain","M","Off","E","E","M","M","Off"],["Azlan Musa","Off","M","M","M","E","E","E"],["Liyana Zahari","M","M","M","M","M","Off","Off"]];
 
-/* Attendance for the demo period, generated deterministically */
-const ATT = [];
-STAFF.forEach((s,i)=>{
- for(let d=1; d<=14; d++){
-  if((i*3+d*5)%11===0) continue;                     // some absent days
-  const inMin = 540 + ((i*37 + d*23) % 80);          // 9:00 - 10:19
-  const outMin = inMin + 480 + ((i*11 + d*7) % 70);  // 8 - 9 h
-  ATT.push({sid:s.id, d, inMin, outMin, selfie:true, qr:true});
- }
-});
-const TODAY_CLOCK = []; // clock-ins made during this demo session
+const ACC={owner:{e:"owner@demo.my",n:"Encik Hakim",r:"Owner · All locations"},staff:{e:"staff@demo.my",n:"Siti Aminah",r:"Cashier · Main Outlet"}};
+const MENUS={owner:[["dash","grid","Dashboard"],["sales","cash","Daily Sales"],["exp","wallet","Expenses & Petty Cash"],["bills","truck","Supplier Bills"],["cost","calc","Food & Product Costing"],["locs","ic-pin","Locations"],
+ ["-","HR"],["staff","users","Staff"],["att","clock","Attendance"],["roster","cal","Shift Roster"],["leave","file","Leave"],["pay","inv","Payroll"]],
+ staff:[["clock","qr","Clock In"],["myroster","cal","My Roster"],["myleave","file","Apply Leave"],["slip","inv","My Payslip"]]};
 
-/* Sales & expenses per location, last 14 days (fictional) */
-const SALES = {
- "Main Outlet":[], "Central Kitchen":[], "New Outlet (opens Jan 2027)":[]
-};
-const BASE = {"Main Outlet":1250,"Central Kitchen":860,"New Outlet (opens Jan 2027)":0};
-const EXPBASE = {"Main Outlet":520,"Central Kitchen":610,"New Outlet (opens Jan 2027)":380};
-LOCS.forEach(l=>{
- for(let k=1;k<=14;k++){
-  const total = l.startsWith("New") ? 0 : BASE[l] + ((k*37 + l.length*11) % 140) - 40;
-  const exp = EXPBASE[l] + ((k*23) % 90);
-  SALES[l].push({day:k, cash:Math.round(total*.35), qr:Math.round(total*.30), ewallet:Math.round(total*.15), delivery:Math.round(total*.20), total, exp});
- }
-});
+const inLoc=l=>loc==="All"||LOC[l]===loc;
+const locSel=()=>`<div class="locbar">${["All",...LOC].map(l=>`<button class="${l===loc?"on":""}" onclick="RD.setLoc('${l}')">${l==="All"?"All locations":l}</button>`).join("")}</div>`;
+const salesTot=()=>{let t=0;SALES.forEach((s,i)=>{if(loc==="All"||loc==="Main Outlet")t+=daySales(i)});SAL.forEach(s=>{if(inLoc(s.l))t+=s.a});if(loc==="All"||loc==="Central Kitchen")t+=0;return t};
+const expTot=()=>EXP.filter(e=>inLoc(e.l)).reduce((a,e)=>a+e.a,0);
+const payTot=()=>STAFF.filter(s=>inLoc(s[2])&&s[5]>0).reduce((a,s)=>a+pay(s).net,0);
+const chip=(t,c)=>`<span class="chip ${c||""}">${t}</span>`;
 
-const USERS = {
- owner:{email:"owner@demo.my", name:"Owner (Demo)", role:"owner"},
- staff:{email:"staff@demo.my", name:"Amir Hakim", role:"staff", sid:"S01"}
-};
-
-let user = null, filter = "All locations", view = "dash", fb = {};
-
-/* ============ HELPERS ============ */
-const $ = s => document.querySelector(s);
-const rm = n => "RM " + Number(n).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
-const hm = m => { const h=Math.floor(m/60), mm=m%60, ap=h>=12?"pm":"am", h12=((h+11)%12)+1; return h12+":"+String(mm).padStart(2,"0")+" "+ap; };
-const ini = n => n.split(" ").map(w=>w[0]).slice(0,2).join("");
-const staffById = id => STAFF.find(s=>s.id===id);
-const inLoc = s => filter==="All locations" || s.loc===filter;
+function boot(){document.title=NAME;$("#spn").textContent=NAME.toUpperCase();$("#lname").textContent=NAME;$("#dname").textContent=NAME;$("#tname").textContent=NAME;
+ $("#demobtns").innerHTML=Object.keys(ACC).map(k=>`<button type="button" onclick="RD.fill('${k}')">${k==="owner"?"Owner":"Staff"}</button>`).join("");
+ setTimeout(()=>{$("#splash").style.opacity=0;setTimeout(()=>{$("#splash").classList.add("hide");user?enter():$("#login").classList.remove("hide")},400)},1400)}
+function fill(k){$("#em").value=ACC[k].e;$("#pin").value="123456";$("#lerr").textContent=""}
+function doLogin(e){e.preventDefault();const em=$("#em").value.trim().toLowerCase(),p=$("#pin").value.trim();const k=Object.keys(ACC).find(k=>ACC[k].e===em);
+ if(!k||p!=="123456"){$("#lerr").textContent="Email or PIN is incorrect.";return}user=k;store.set("rd_u",k);$("#login").classList.add("hide");enter()}
+function logout(){store.del("rd_u");user=null;drawer(0);$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#pin").value=""}
+function enter(){$("#app").classList.remove("hide");$("#uname").textContent=ACC[user].n;$("#urole").textContent=ACC[user].r;go(MENUS[user][0][0])}
+function go(p){page=p;drawer(0);$("#nav").innerHTML=MENUS[user].map(m=>m[0]==="-"?`<div class="sec">${m[1]}</div>`:`<button class="${m[0]===p?"on":""}" onclick="RD.go('${m[0]}')">${ico(m[1])}${m[2]}</button>`).join("");
+ $("#view").innerHTML=V[p]();scrollTo(0,0)}
+const re=()=>{$("#view").innerHTML=V[page]()};
+function drawer(o){$("#dr").classList.toggle("on",!!o);$("#scrim").classList.toggle("on",!!o)}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function modal(h){$("#modc").innerHTML=h;$("#mod").classList.add("on")}function closeM(){$("#mod").classList.remove("on")}
+function ingCost(r){return r.i.reduce((a,[k,q])=>a+ING[k][2]*q,0)}
+const oth=r=>r.o??OTHER;
 
-/* ============ PAYROLL ENGINE ============ */
-function payslip(s){
- const recs = ATT.filter(r=>r.sid===s.id);
- const days = recs.length;
- const base = s.type==="Daily" ? days*s.rate : s.rate;
- const otMin = recs.reduce((a,r)=>a+Math.max(0,(r.outMin-r.inMin)-STD_MIN),0);
- const otHrs = otMin/60;
- const hourly = s.type==="Daily" ? s.rate/8 : s.rate/26/8;
- const otPay = otHrs*hourly*1.5;
- const gross = base + otPay;
- const lates = recs.filter(r=>r.inMin>LATE_AFTER && (r.inMin-LATE_AFTER)>LATE_GRACE).length;
- const lateDed = lates*LATE_FINE;
- const epf = gross*0.11, socso = gross*0.005, eis = gross*0.002;
- const net = gross - lateDed - s.adv - epf - socso - eis;
- return {days, base, otHrs, otPay, gross, lates, lateDed, adv:s.adv, epf, socso, eis, net};
-}
-
-/* ============ LOGIN ============ */
-function fill(k){ $("#em").value = USERS[k].email; $("#pin").value = "123456"; $("#lerr").textContent=""; }
-function doLogin(e){
- e.preventDefault();
- const em = $("#em").value.trim().toLowerCase(), p = $("#pin").value.trim();
- const k = Object.keys(USERS).find(k=>USERS[k].email===em);
- if(!k || p!=="123456"){ $("#lerr").textContent="Email or PIN is incorrect."; return; }
- user = k; $("#login").classList.add("hide"); enter();
-}
-function logout(){ user=null; $("#app").classList.add("hide"); $("#login").classList.remove("hide"); $("#pin").value=""; }
-function enter(){
- $("#app").classList.remove("hide");
- $("#bizname").textContent = BIZ;
- $("#whoami").textContent = user==="owner" ? "Owner" : "Staff";
- view = user==="owner" ? "dash" : "clock";
- render();
-}
-
-/* ============ TABS ============ */
-const OWNER_TABS = [["dash","Dashboard"],["pay","Staff & Payroll"],["att","Attendance"],["shift","Shift Roster (add-on sample)"],["leave","Leave"],["sales","Sales & Expenses"],["locs","Locations"]];
-const STAFF_TABS = [["clock","Clock-in"],["myleave","My Leave"],["myslip","My Payslip"]];
-
-function render(){
- const tabs = user==="owner" ? OWNER_TABS : STAFF_TABS;
- $("#tabs").innerHTML = tabs.map(([k,l])=>`<button class="${k===view?"on":""}" onclick="go('${k}')">${l}</button>`).join("");
- const fn = V[view] || V[user==="owner"?"dash":"clock"];
- $("#view").innerHTML = fn();
- window.scrollTo(0,0);
-}
-function go(k){ view=k; render(); }
-
-/* ============ VIEWS ============ */
-const V = {};
-
-/* Owner: dashboard with location filter */
-V.dash = () => {
- const pick = filter;
- const rows = LOCS.filter(l => pick==="All locations" || l===pick);
- let sales=0, exp=0;
- rows.forEach(l=>SALES[l].forEach(d=>{sales+=d.total; exp+=d.exp;}));
- const staff = STAFF.filter(inLoc);
- const attLate = ATT.filter(r=>staff.some(s=>s.id===r.sid) && r.inMin>LATE_AFTER && (r.inMin-LATE_AFTER)>LATE_GRACE).length;
- const pendLeave = LEAVE.filter(l=>l.s==="Pending" && staff.some(s=>s.id===l.sid)).length;
- const payroll = staff.reduce((a,s)=>a+payslip(s).net,0);
- return `
- <h1 class="t">Dashboard</h1>
- <p class="sub">Period ${PERIOD} · Demo figures</p>
- <div class="card"><label style="margin-top:0">Show location</label>
-  <select onchange="filter=this.value;render()">${["All locations",...LOCS].map(l=>`<option ${l===filter?"selected":""}>${l}</option>`).join("")}</select>
- </div>
- <div class="kpis">
-  <div class="kpi"><div class="l">Sales</div><div class="v">${rm(sales)}</div><small>14 days</small></div>
-  <div class="kpi"><div class="l">Expenses</div><div class="v" style="color:var(--rd)">${rm(exp)}</div><small>14 days</small></div>
-  <div class="kpi"><div class="l">Net</div><div class="v" style="color:var(--ok)">${rm(sales-exp)}</div><small>Before payroll</small></div>
-  <div class="kpi"><div class="l">Payroll (net)</div><div class="v">${rm(payroll)}</div><small>${staff.length} staff</small></div>
-  <div class="kpi"><div class="l">Late clock-ins</div><div class="v">${attLate}</div><small>After 10:05 am</small></div>
-  <div class="kpi"><div class="l">Leave to approve</div><div class="v">${pendLeave}</div><small>Pending</small></div>
- </div>
- <div class="card"><h3>By location</h3><div class="tbl-wrap"><table>
-  <tr><th>Location</th><th>Staff</th><th>Sales</th><th>Expenses</th><th>Net</th></tr>
-  ${LOCS.map(l=>{const s=SALES[l].reduce((a,d)=>a+d.total,0), e=SALES[l].reduce((a,d)=>a+d.exp,0);
-   return `<tr><td>${l}</td><td>${STAFF.filter(x=>x.loc===l).length}</td><td>${rm(s)}</td><td>${rm(e)}</td><td><b>${rm(s-e)}</b></td></tr>`}).join("")}
- </table></div></div>`;
-};
-
-/* Owner: staff & payroll */
-V.pay = () => {
- const staff = STAFF.filter(inLoc);
- return `
- <h1 class="t">Staff & Payroll</h1>
- <p class="sub">Daily-rate and monthly staff in one system · ${PERIOD}</p>
- <div class="card"><label style="margin-top:0">Show location</label>
-  <select onchange="filter=this.value;render()">${["All locations",...LOCS].map(l=>`<option ${l===filter?"selected":""}>${l}</option>`).join("")}</select></div>
- <div class="card tbl-wrap"><table>
-  <tr><th>Staff</th><th>Location</th><th>Type</th><th>Days</th><th>OT hrs</th><th>Late</th><th>Gross</th><th>Deductions</th><th>Net</th><th></th></tr>
-  ${staff.map(s=>{const p=payslip(s); const ded=p.lateDed+p.adv+p.epf+p.socso+p.eis;
-   return `<tr><td><b>${s.n}</b></td><td>${s.loc}</td><td><span class="chip ${s.type==="Daily"?"a":"n"}">${s.type}</span></td>
-   <td>${p.days}</td><td>${p.otHrs.toFixed(1)}</td><td>${p.lates?`<span class="chip r">${p.lates}x</span>`:"—"}</td>
-   <td>${rm(p.gross)}</td><td>${rm(ded)}</td><td><b>${rm(p.net)}</b></td>
-   <td><button class="s o" onclick="printSlip('${s.id}')">Payslip PDF</button></td></tr>`}).join("")}
- </table></div>
- <div class="card"><h3>Rules used in this demo</h3>
-  <div class="row"><span>Overtime</span><b>1.5x hourly rate for hours over 8 a day</b></div>
-  <div class="row"><span>Late clock-in</span><b>After 10:00 am, if more than 5 minutes late: RM10 per day</b></div>
-  <div class="row"><span>Advance</span><b>Deducted from the pay period</b></div>
-  <div class="row"><span>EPF / SOCSO / EIS</span><b>11% / 0.5% / 0.2% (demo rates)</b></div>
- </div>`;
-};
-
-/* Owner: attendance with QR + selfie */
-V.att = () => {
- const day = 14;
- const rows = STAFF.filter(inLoc).map(s=>{
-  const r = ATT.find(x=>x.sid===s.id && x.d===day);
-  const c = TODAY_CLOCK.find(x=>x.sid===s.id);
-  return {s, r: c ? {inMin:c.inMin, outMin:null, late:c.late} : r};
- });
- return `
- <h1 class="t">Attendance</h1>
- <p class="sub">Clock-in by QR code + selfie · latest day shown (14 Dec 2026)</p>
- <div class="card tbl-wrap"><table>
-  <tr><th>Selfie</th><th>Staff</th><th>Location</th><th>Clock-in</th><th>Clock-out</th><th>Status</th></tr>
-  ${rows.map(x=>{ const s=x.s, r=x.r;
-   if(!r) return `<tr><td><span class="selfie">${ini(s.n)}</span></td><td>${s.n}</td><td>${s.loc}</td><td>—</td><td>—</td><td><span class="chip n">Absent</span></td></tr>`;
-   const late = r.inMin>LATE_AFTER && (r.inMin-LATE_AFTER)>LATE_GRACE;
-   return `<tr><td><span class="selfie">${ini(s.n)}</span></td><td>${s.n}</td><td>${s.loc}</td><td>${hm(r.inMin)}</td><td>${r.outMin?hm(r.outMin):"Working"}</td>
-   <td>${late?`<span class="chip r">Late · RM10</span>`:`<span class="chip">On time</span>`}</td></tr>`}).join("")}
- </table></div>`;
-};
-
-/* Owner: shift roster (add-on, sample only) */
-const DAYS = ["Mon 14","Tue 15","Wed 16","Thu 17","Fri 18","Sat 19","Sun 20"];
-V.shift = () => `
- <h1 class="t">Shift Roster</h1>
- <p class="sub"><span class="chip a">Add-on · sample only</span> Clock-in time changes by day. Not included in the RM1,699 package.</p>
- <div class="card tbl-wrap"><table>
-  <tr><th>Staff</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr>
-  ${STAFF.filter(inLoc).map((s,i)=>`<tr><td><b>${s.n}</b><small style="display:block;color:var(--tx2)">${s.loc}</small></td>${DAYS.map((d,j)=>{
-    if((i+j)%7===6) return `<td><span class="chip n">Off</span></td>`;
-    const start = (j%2===0) ? "9:00 am" : "10:00 am";
-    return `<td>${start}<small style="display:block;color:var(--tx2)">${start==="9:00 am"?"to 5:00 pm":"to 11:00 pm"}</small></td>`;
-  }).join("")}</tr>`).join("")}
- </table></div>`;
-
-/* Owner: leave approvals */
-V.leave = () => `
- <h1 class="t">Leave</h1>
- <p class="sub">Staff apply on their phone. The owner approves here.</p>
- <div class="card">${LEAVE.map(l=>{const s=staffById(l.sid); return `
-  <div class="row"><div><b>${s.n}</b><small>${l.type} · ${l.from}${l.to!==l.from?" – "+l.to:""} · ${l.days} day(s)</small></div>
-  ${l.s==="Pending"
-    ? `<div style="display:flex;gap:6px"><button class="s g" onclick="setLeave(${l.id},'Approved')">Approve</button><button class="s r" onclick="setLeave(${l.id},'Rejected')">Reject</button></div>`
-    : `<span class="chip ${l.s==="Rejected"?"r":""}">${l.s}</span>`}</div>`}).join("")}
- </div>`;
-function setLeave(id,s){ LEAVE.find(l=>l.id===id).s=s; toast(s==="Approved"?"Leave approved · staff notified":"Leave rejected · staff notified"); render(); }
-
-/* Owner: sales & expenses */
-V.sales = () => {
- const pick = filter==="All locations" ? LOCS : [filter];
- return `
- <h1 class="t">Sales & Expenses</h1>
- <p class="sub">Daily sales and expenses by location · last 14 days</p>
- <div class="card"><label style="margin-top:0">Show location</label>
-  <select onchange="filter=this.value;render()">${["All locations",...LOCS].map(l=>`<option ${l===filter?"selected":""}>${l}</option>`).join("")}</select></div>
- ${pick.map(l=>`<div class="card"><h3>${l}</h3><div class="tbl-wrap"><table>
-  <tr><th>Day</th><th>Cash</th><th>QR</th><th>E-wallet</th><th>Delivery</th><th>Total sales</th><th>Expenses</th><th>Net</th></tr>
-  ${SALES[l].slice().reverse().map(d=>`<tr><td>${d.day} Dec</td><td>${rm(d.cash)}</td><td>${rm(d.qr)}</td><td>${rm(d.ewallet)}</td><td>${rm(d.delivery)}</td><td><b>${rm(d.total)}</b></td><td>${rm(d.exp)}</td><td>${rm(d.total-d.exp)}</td></tr>`).join("")}
- </table></div></div>`).join("")}`;
-};
-
-/* Owner: locations and staff assignment */
-V.locs = () => `
- <h1 class="t">Locations</h1>
- <p class="sub">Each staff member has one work location. Change it here.</p>
- <div class="two">
-  <div class="card"><h3>Locations</h3>
-   ${LOCS.map(l=>`<div class="row"><div><b>${l}</b><small>${STAFF.filter(s=>s.loc===l).length} staff</small></div></div>`).join("")}
-  </div>
-  <div class="card"><h3>Assign staff</h3>
-   ${STAFF.map(s=>`<div class="row"><div><b>${s.n}</b><small>${s.type}</small></div>
-    <select style="width:auto" onchange="setLoc('${s.id}',this.value)">${LOCS.map(l=>`<option ${l===s.loc?"selected":""}>${l}</option>`).join("")}</select></div>`).join("")}
-  </div>
- </div>`;
-function setLoc(id,l){ staffById(id).loc=l; toast("Location updated for "+staffById(id).n); render(); }
-
-/* Staff: clock-in with QR + selfie */
-V.clock = () => {
- const me = staffById(USERS.staff.sid);
- const done = TODAY_CLOCK.find(c=>c.sid===me.id);
- const now = new Date();
- const nowMin = now.getHours()*60 + now.getMinutes();
- return `
- <h1 class="t">Clock-in</h1>
- <p class="sub">${me.loc} · ${me.n}</p>
- <div class="card big">
-  <div class="clock">${hm(nowMin)}</div>
-  <p class="sub">${now.toLocaleDateString("en-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p>
-  ${done
-    ? `<span class="chip">Clocked in at ${hm(done.inMin)}${done.late?" · Late RM10":""}</span>`
-    : `<p class="sub">Step 1: scan the QR code at the outlet door.</p>
-       <p class="sub"><span class="chip a">Add-on sample</span> GPS check: 18 m from outlet, inside the allowed radius ✓</p>
-       <div class="qr">${Array.from({length:49},(_,i)=>`<i class="${((i*7+3)%5)<2?"":"w"}"></i>`).join("")}</div>
-       <button class="o" onclick="scanQR()">Scan outlet QR (demo)</button>
-       <p class="sub" style="margin-top:12px">${fb.qr?"QR verified ✓ · Step 2: take a selfie to clock in":"Step 2 will open after the QR scan."}</p>
-       <button class="g" ${fb.qr?"":"disabled style='opacity:.4'"} onclick="takeSelfie()">Take selfie & clock in</button>`}
- </div>
- <div class="card"><h3>Today</h3>
-  <div class="row"><span>Shift start</span><b>10:00 am</b></div>
-  <div class="row"><span>Grace period</span><b>5 minutes</b></div>
- </div>`;
-};
-function scanQR(){ fb.qr=true; toast("QR verified · Main outlet"); render(); }
-function takeSelfie(){ if(!fb.qr) return; $("#cam").value=""; $("#cam").click(); }
-$("#cam").addEventListener("change", ()=>{
- const f = $("#cam").files[0]; if(!f) return;
- const now = new Date(), nowMin = now.getHours()*60 + now.getMinutes();
- const late = nowMin>LATE_AFTER && (nowMin-LATE_AFTER)>LATE_GRACE;
- TODAY_CLOCK.push({sid:USERS.staff.sid, inMin:nowMin, late});
- fb.qr=false;
- toast((late?"Clocked in late · RM10 deduction":"Clocked in on time")+" · selfie saved");
- render();
-});
-
-/* Staff: leave */
-V.myleave = () => {
- const mine = LEAVE.filter(l=>l.sid===USERS.staff.sid);
- return `
- <h1 class="t">My Leave</h1>
- <p class="sub">Apply on your phone. No app download needed.</p>
- <div class="card">
-  <label style="margin-top:0">Leave type</label>
-  <select id="lt"><option>Annual leave</option><option>Medical leave</option><option>Emergency leave</option></select>
-  <label>From</label><input id="lf" type="date">
-  <label>To</label><input id="lto" type="date">
-  <label>Reason</label><input id="lr" placeholder="Reason">
-  <button class="bp" style="margin-top:14px;width:100%" onclick="applyLeave()">Submit leave</button>
- </div>
- <div class="card"><h3>My requests</h3>
-  ${mine.length? mine.map(l=>`<div class="row"><div><b>${l.type}</b><small>${l.from} – ${l.to}</small></div><span class="chip ${l.s==="Rejected"?"r":l.s==="Pending"?"a":""}">${l.s}</span></div>`).join("") : `<p class="sub">No requests yet.</p>`}
- </div>`;
-};
-function applyLeave(){
- const f=$("#lf").value, t=$("#lto").value||f;
- if(!f){ toast("Please choose a date"); return; }
- LEAVE.push({id:Date.now(), sid:USERS.staff.sid, type:$("#lt").value, from:f, to:t, days:1, s:"Pending"});
- toast("Leave submitted · owner notified"); render();
-}
-
-/* Staff: payslip */
-V.myslip = () => {
- const me = staffById(USERS.staff.sid), p = payslip(me);
- return `
- <h1 class="t">My Payslip</h1>
- <p class="sub">${PERIOD}</p>
- <div class="card">
-  <div class="row"><span>Days worked</span><b>${p.days}</b></div>
-  <div class="row"><span>Basic pay</span><b>${rm(p.base)}</b></div>
-  <div class="row"><span>Overtime (${p.otHrs.toFixed(1)} hrs at 1.5x)</span><b>${rm(p.otPay)}</b></div>
-  <div class="row"><span>Late deduction (${p.lates}x)</span><b>− ${rm(p.lateDed)}</b></div>
-  <div class="row"><span>Advance</span><b>− ${rm(p.adv)}</b></div>
-  <div class="row"><span>EPF 11%</span><b>− ${rm(p.epf)}</b></div>
-  <div class="row"><span>SOCSO 0.5%</span><b>− ${rm(p.socso)}</b></div>
-  <div class="row"><span>EIS 0.2%</span><b>− ${rm(p.eis)}</b></div>
-  <div class="row"><b>Net pay</b><b style="color:var(--ok)">${rm(p.net)}</b></div>
- </div>
- <button class="o" onclick="printSlip('${me.id}')">Download payslip (PDF)</button>`;
-};
-
-/* Payslip PDF (print to PDF) */
-function printSlip(sid){
- const s = staffById(sid), p = payslip(s);
- $("#slip").innerHTML = `
- <h2 style="margin:0">${BIZ}</h2>
- <p>Payslip · ${PERIOD}</p>
- <p><b>${s.n}</b> · ${s.loc} · ${s.type} staff</p>
- <table style="width:100%;font-size:14px">
-  <tr><td>Days worked</td><td style="text-align:right">${p.days}</td></tr>
-  <tr><td>Basic pay</td><td style="text-align:right">${rm(p.base)}</td></tr>
-  <tr><td>Overtime</td><td style="text-align:right">${rm(p.otPay)}</td></tr>
-  <tr><td>Late deduction</td><td style="text-align:right">− ${rm(p.lateDed)}</td></tr>
-  <tr><td>Advance</td><td style="text-align:right">− ${rm(p.adv)}</td></tr>
-  <tr><td>EPF 11%</td><td style="text-align:right">− ${rm(p.epf)}</td></tr>
-  <tr><td>SOCSO 0.5%</td><td style="text-align:right">− ${rm(p.socso)}</td></tr>
-  <tr><td>EIS 0.2%</td><td style="text-align:right">− ${rm(p.eis)}</td></tr>
-  <tr><td><b>Net pay</b></td><td style="text-align:right"><b>${rm(p.net)}</b></td></tr>
- </table>
- <p style="font-size:12px">Demo payslip with sample data.</p>`;
- window.print();
+const V={
+ dash:()=>{const s=salesTot(),e=expTot(),p=payTot();const late=ATT.filter(a=>a[2]>GRACE&&inLoc(STAFF[a[0]][2])).length;
+  const bad=REC.filter(r=>(ingCost(r)+oth(r))/r.p*100>40);
+  return `<h1 class="t">Dashboard</h1><p class="sub">Hi Encik Hakim! Summary for 9 – 15 Dec 2026.</p>${locSel()}
+ <div class="qa"><button onclick="RD.go('sales')">${ico("plus")} Daily sales</button><button onclick="RD.go('exp')">${ico("plus")} Expense</button><button onclick="RD.go('leave')">Leave</button></div>
+ <div class="stats">${st("Sales (7 days)",rm(s),"Cash · QR · e-wallet · delivery","var(--ok)",1)}${st("Expenses",rm(e),"Incl. petty cash","var(--rd)",1)}
+ ${st("Net before payroll",rm(s-e),"Sales − expenses",s-e>=0?"var(--ok)":"var(--rd)",1)}${st("Payroll (net)",rm(p),"December · estimate","",1)}
+ ${st("Late today",late,`After 10:${String(GRACE).padStart(2,"0")} am / 7:${String(GRACE).padStart(2,"0")} am · RM${LATE_FINE} each`,"var(--am)")}${st("Leave to approve",LEAVE.filter(l=>l.s==="Pending").length,"Waiting for you","")}
+ ${st("Bills due",BILLS.filter(b=>b.st!=="Paid").length,rm(BILLS.filter(b=>b.st!=="Paid").reduce((a,b)=>a+b.a,0)),"var(--rd)")}${st("Menu items at risk",bad.length,"Food cost above 40%",bad.length?"var(--rd)":"var(--ok)")}</div>
+ <div class="cols"><div class="card"><h3>By location</h3>${LOC.map((l,i)=>{const ss=i===0?SALES.reduce((a,_,k)=>a+daySales(k),0):0,ee=EXP.filter(x=>x.l===i).reduce((a,x)=>a+x.a,0);
+  return `<div class="row"><div>${l}<small>${STAFF.filter(x=>x[2]===i).length} staff${i===2?" · opens Jan 2027":""}${i===1?" · supplies outlets":""}</small></div><div style="text-align:right"><b>${rm(ss-ee)}</b><small>Sales ${rm(ss)} · Exp ${rm(ee)}</small></div></div>`}).join("")}</div>
+ <div class="card"><h3>Sales last 7 days <span class="chip c-gy">Main Outlet</span></h3><div class="bars">${SALES.map((x,i)=>`<div><span>${(daySales(i)/1000).toFixed(1)}k</span><i style="height:${daySales(i)/25}px"></i>${x.d.split(" ")[0]}</div>`).join("")}</div></div></div>`},
+ sales:()=>`<h1 class="t">Daily Sales</h1><p class="sub">Key in sales at the end of each day, by payment type.</p>${locSel()}
+ <div class="card"><h3>Add today's sales</h3><div class="f2"><div><label>Location</label><select class="in" id="sl">${LOC.map((l,i)=>`<option value="${i}">${l}</option>`).join("")}</select></div>
+ <div><label>Cash</label><input class="in" id="s0" inputmode="decimal" placeholder="0.00"></div><div><label>QR / DuitNow</label><input class="in" id="s1" inputmode="decimal" placeholder="0.00"></div>
+ <div><label>E-wallet</label><input class="in" id="s2" inputmode="decimal" placeholder="0.00"></div><div><label>Delivery (Grab / Foodpanda)</label><input class="in" id="s3" inputmode="decimal" placeholder="0.00"></div></div>
+ <button class="bp" onclick="RD.addSale()">Save sales</button></div>
+ <div class="card scroll"><h3>Recent days</h3><table class="tb"><tr><th>Date</th><th>Location</th><th>Cash</th><th>QR</th><th>E-wallet</th><th>Delivery</th><th>Total</th></tr>
+ ${SAL.filter(s=>inLoc(s.l)).map(s=>`<tr><td>16 Dec</td><td>${LOC[s.l]}</td><td>${s.v.map(rm).join("</td><td>")}</td><td><b>${rm(s.a)}</b></td></tr>`).join("")}
+ ${loc==="All"||loc==="Main Outlet"?SALES.slice().reverse().map((x,j)=>{const i=SALES.length-1-j;return `<tr><td>${x.d}</td><td>Main Outlet</td><td>${x.m[0].map(rm).join("</td><td>")}</td><td><b>${rm(daySales(i))}</b></td></tr>`}).join(""):""}</table></div>`,
+ exp:()=>`<h1 class="t">Expenses & Petty Cash</h1><p class="sub">Every expense with a receipt photo, by location.</p>${locSel()}
+ <div class="stats">${st("Total",rm(expTot()),EXP.filter(e=>inLoc(e.l)).length+" records","var(--rd)",1)}${st("Petty cash float",rm(500),"Main Outlet · balance "+rm(405),"",1)}</div>
+ <div class="card"><h3>Add expense</h3><div class="f2"><div><label>Location</label><select class="in" id="el">${LOC.map((l,i)=>`<option value="${i}">${l}</option>`).join("")}</select></div><div><label>Category</label><select class="in" id="ec">${["Ingredients","Gas","Utilities","Packaging","Petty cash","Repairs"].map(c=>`<option>${c}</option>`).join("")}</select></div>
+ <div><label>Description</label><input class="in" id="ed" placeholder="e.g. Sayur & bawang"></div><div><label>Amount (RM)</label><input class="in" id="ea" inputmode="decimal" placeholder="0.00"></div></div>
+ <button class="mini o" style="margin-top:12px" onclick="RD.snap()">📷 Attach receipt photo</button><button class="bp" onclick="RD.addExp()">Save expense</button></div>
+ <div class="card">${EXP.filter(e=>inLoc(e.l)).map(e=>`<div class="row"><div>${e.d}<small>${e.t} · ${LOC[e.l]} · ${e.c}${e.r?" · 🧾 receipt":""}</small></div><b>${rm(e.a)}</b></div>`).join("")}</div>`,
+ bills:()=>`<h1 class="t">Supplier Bills</h1><p class="sub">Track what you owe suppliers and when it's due.</p>
+ <div class="card">${BILLS.map((b,i)=>`<div class="row"><div>${b.s}<small>${b.d} · due ${b.due}</small></div><div style="text-align:right"><b>${rm(b.a)}</b><div style="margin-top:4px">${b.st==="Paid"?chip("Paid"):`${chip(b.st,b.st==="Overdue"?"c-rd":"c-am")} <button class="mini" onclick="RD.payBill(${i})">Mark paid</button>`}</div></div></div>`).join("")}</div>`,
+ cost:()=>{const rows=REC.map(r=>{const c=ingCost(r)+oth(r),fc=c/r.p*100,sug=c/(TARGET/100);return {r,c,fc,sug}});
+  return `<h1 class="t">Food & Product Costing</h1><p class="sub">Know the real cost of every plate. Change an ingredient price and every menu item updates. <span class="chip c-am">Add-on</span></p>
+ <div class="card"><h3>Settings</h3><div class="f2"><div><label>Target food cost (%)</label><input class="in" type="number" value="${TARGET}" onchange="RD.setT(this.value)"></div><div><label>Other cost per plate (gas, packaging, food only)</label><input class="in" type="number" step="0.05" value="${OTHER}" onchange="RD.setO(this.value)"></div></div></div>
+ <div class="card scroll"><h3>Menu cost & margin</h3><table class="tb"><tr><th>Menu</th><th>Cost / plate</th><th>Selling</th><th>Food cost</th><th>Profit / plate</th><th>Suggested price</th></tr>
+ ${rows.map(x=>`<tr><td><b>${x.r.n}</b></td><td>${rm(x.c)}</td><td>${rm(x.r.p)}</td><td>${chip(x.fc.toFixed(0)+"%",x.fc>40?"c-rd":x.fc>TARGET?"c-am":"")}</td><td>${rm(x.r.p-x.c)}</td><td><b>${rm(Math.ceil(x.sug*10)/10)}</b></td></tr>`).join("")}</table>
+ <p class="sub" style="margin:10px 0 0;font-size:13px">Suggested price = cost ÷ target food cost (${TARGET}%).</p></div>
+ <div class="cols"><div class="card"><h3>Ingredient prices</h3>${ING.map((g,i)=>`<div class="row"><span>${g[0]}<small>per ${g[1]}</small></span><input class="mk" style="width:96px" type="number" step="0.05" value="${g[2]}" onchange="RD.setI(${i},this.value)"></div>`).join("")}</div>
+ <div class="card"><h3>Recipe · ${REC[0].n}</h3>${REC[0].i.map(([k,q])=>`<div class="row"><span>${ING[k][0]}<small>${q} ${ING[k][1]}</small></span><b>${rm(ING[k][2]*q)}</b></div>`).join("")}<div class="row"><span>Other cost</span><b>${rm(OTHER)}</b></div><div class="row"><b>Cost per plate</b><b>${rm(ingCost(REC[0])+OTHER)}</b></div></div></div>
+ <p class="sub" style="font-size:13px">Works for any product too: printing (blank shirt + ink + vinyl), bakery or crafts. Owner-only.</p>`},
+ locs:()=>`<h1 class="t">Locations</h1><p class="sub">One system for every outlet. Each location has its own QR code for clock-in.</p>
+ <div class="grid3">${LOC.map((l,i)=>`<div class="card"><h3>${l} ${i===2?chip("Opens Jan 2027","c-am"):chip("Active")}</h3><div class="row"><span>Staff</span><b>${STAFF.filter(s=>s[2]===i).length}</b></div><div class="row"><span>Shift start</span><b>${i===1?"7:00 am":"10:00 am"}</b></div><div class="row"><span>Clock-in QR</span><button class="mini o" onclick="RD.qr('${l}')">Show QR</button></div></div>`).join("")}</div>`,
+ staff:()=>`<h1 class="t">Staff</h1><p class="sub">${STAFF.length} staff · daily-rate and monthly staff in one system.</p>${locSel()}
+ <div class="card">${STAFF.filter(s=>inLoc(s[2])).map(s=>`<div class="row"><div class="who">${ini(s[0])}<div>${s[0]}<small>${s[1]} · ${LOC[s[2]]}</small></div></div><div style="text-align:right">${s[3]==="D"?chip("RM"+s[4]+" / day","c-bl"):chip(rm(s[4])+" / month","c-gy")}</div></div>`).join("")}</div>`,
+ att:()=>`<h1 class="t">Attendance</h1><p class="sub">Today · QR + selfie clock-in. Late after ${GRACE} minutes = RM${LATE_FINE} deduction.</p>${locSel()}
+ <div class="card">${ATT.filter(a=>inLoc(STAFF[a[0]][2])).map(a=>{const s=STAFF[a[0]];return `<div class="row"><div class="who">${ini(s[0])}<div>${s[0]}<small>${LOC[s[2]]} · in ${a[1]} · 📷 selfie</small></div></div>${a[2]>GRACE?chip("Late "+a[2]+" min · −RM"+LATE_FINE,"c-rd"):a[2]>0?chip("Within grace"):chip("On time")}</div>`}).join("")}</div>`,
+ roster:()=>`<h1 class="t">Shift Roster</h1><p class="sub">Main Outlet · 21 – 27 Dec. M = 10am–6pm, E = 2pm–10pm. <span class="chip c-am">Add-on</span></p>
+ <div class="card scroll"><table class="tb"><tr><th>Staff</th>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<th>${d}</th>`).join("")}</tr>${ROSTER.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td>${x==="Off"?chip("Off","c-gy"):chip(x,x==="M"?"c-bl":"c-am")}</td>`).join("")}</tr>`).join("")}</table></div>`,
+ leave:()=>`<h1 class="t">Leave</h1><p class="sub">Staff apply from their phone. You approve here.</p>
+ <div class="card">${LEAVE.map((l,i)=>`<div class="row"><div>${l.n}<small>${l.t} · ${l.d}</small></div>${l.s==="Pending"?`<span><button class="mini" onclick="RD.lv(${i},'Approved')">Approve</button> <button class="mini r" onclick="RD.lv(${i},'Rejected')">Reject</button></span>`:chip(l.s,l.s==="Approved"?"":"c-rd")}</div>`).join("")}</div>`,
+ pay:()=>`<h1 class="t">Payroll</h1><p class="sub">December 2026 · OT 1.5× hourly · late RM${LATE_FINE}/day · advance deducted. EPF/SOCSO/EIS shown as estimates.</p>${locSel()}
+ <div class="card scroll"><table class="tb"><tr><th>Staff</th><th>Basic</th><th>OT</th><th>Late</th><th>Advance</th><th>EPF/SOCSO/EIS</th><th>Net</th><th></th></tr>
+ ${STAFF.map((s,i)=>[s,i]).filter(([s])=>inLoc(s[2])&&s[5]>0).map(([s,i])=>{const p=pay(s);return `<tr><td>${s[0]}<br><small style="color:var(--tx2)">${s[3]==="D"?`RM${s[4]} × ${s[5]} days`:"Monthly"}</small></td><td>${rm(p.basic)}</td><td>${s[6]}h · ${rm(p.otp)}</td><td>${s[7]?"−"+rm(p.lf):"–"}</td><td>${s[8]?"−"+rm(s[8]):"–"}</td><td>−${rm(p.epf+p.socso+p.eis)}</td><td><b>${rm(p.net)}</b></td><td><button class="mini o" onclick="RD.slipM(${i})">Payslip</button></td></tr>`}).join("")}</table></div>`,
+ clock:()=>`<h1 class="t">Clock In</h1><p class="sub">Hi Siti! Scan the QR at your outlet, then take a selfie.</p>
+ <div class="card" style="text-align:center"><div style="font-size:42px;font-weight:800;margin:8px 0" id="clk">${new Date().toLocaleTimeString("en-MY",{hour:"numeric",minute:"2-digit"})}</div><small style="color:var(--tx2)">Main Outlet · shift starts 10:00 am</small>
+ <button class="bp" onclick="RD.clockIn()">📷 Scan QR & take selfie</button><button class="bp" style="background:var(--btn-l);color:var(--pri);margin-top:10px" onclick="RD.toast('👋 Clocked out (demo)')">Clock out</button></div>
+ <div class="card"><h3>This month</h3><div class="row"><span>Days worked</span><b>24</b></div><div class="row"><span>OT hours</span><b>4</b></div><div class="row"><span>Late</span><b style="color:var(--rd)">2 days</b></div></div>`,
+ myroster:()=>`<h1 class="t">My Roster</h1><p class="sub">21 – 27 Dec · Main Outlet</p><div class="card">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>{const x=ROSTER[0][i+1];return `<div class="row"><span>${d}, ${21+i} Dec</span>${x==="Off"?chip("Off","c-gy"):chip(x==="M"?"10am – 6pm":"2pm – 10pm",x==="M"?"c-bl":"c-am")}</div>`}).join("")}</div>`,
+ myleave:()=>`<h1 class="t">Apply Leave</h1><p class="sub">Balance: Annual 8 days · Medical 14 days</p><div class="card"><label>Type</label><select class="in"><option>Annual leave</option><option>Medical leave</option><option>Emergency leave</option></select><label>Date</label><input class="in" type="date"><label>Reason</label><input class="in" placeholder="Optional"><button class="bp" onclick="RD.toast('✅ Leave sent to owner for approval')">Submit</button></div>`,
+ slip:()=>slipHTML(2)};
+function slipHTML(i){const s=STAFF[i],p=pay(s);const r=(a,b,c)=>`<div class="row"><span>${a}</span><b ${c?`style="color:var(--rd)"`:""}>${b}</b></div>`;
+ return `<h1 class="t">Payslip</h1><p class="sub">${s[0]} · ${s[1]} · December 2026</p><div class="card">${r(s[3]==="D"?`Basic (RM${s[4]} × ${s[5]} days)`:"Basic salary",rm(p.basic))}${r(`Overtime (${s[6]}h × ${rm(p.hr*1.5)})`,rm(p.otp))}${r("<b>Gross</b>",rm(p.gross))}
+ ${r("EPF (11%)","−"+rm(p.epf),1)}${r("SOCSO","−"+rm(p.socso),1)}${r("EIS","−"+rm(p.eis),1)}${s[7]?r(`Late (${s[7]} × RM${LATE_FINE})`,"−"+rm(p.lf),1):""}${s[8]?r("Advance","−"+rm(s[8]),1):""}${r("<b>Net pay</b>","<b>"+rm(p.net)+"</b>")}
+ <button class="bp" onclick="RD.toast('📄 PDF payslip downloaded (demo)')">Download PDF</button></div>`}
+window.RD={go,fill,toast,setLoc:l=>{loc=l;re()},
+ addSale(){const v=[0,1,2,3].map(k=>+($("#s"+k).value||0));const a=v.reduce((x,y)=>x+y,0);if(!a){toast("Enter at least one amount");return}SAL.unshift({l:+$("#sl").value,v,a});store.set("rd_sales",SAL);toast("✅ Sales saved · dashboard updated");re()},
+ addExp(){const a=+($("#ea").value||0);if(!a){toast("Enter an amount");return}EXP.unshift({l:+$("#el").value,c:$("#ec").value,d:$("#ed").value||$("#ec").value,a,t:"16 Dec",r:1});toast("✅ Expense saved");re()},
+ snap(){$("#cam").click()},payBill(i){BILLS[i].st="Paid";toast("✅ Bill marked as paid");re()},lv(i,s){LEAVE[i].s=s;toast(s==="Approved"?"✅ Leave approved · staff notified":"Leave rejected");re()},
+ setT(v){TARGET=Math.max(5,+v||35);re()},setO(v){OTHER=Math.max(0,+v||0);re()},setI(i,v){ING[i][2]=Math.max(0,+v||0);store.set("rd_ing",ING);toast("Prices updated · all menu costs recalculated");re()},
+ slipM(i){modal(slipHTML(i)+`<button class="bp" style="background:var(--btn-l);color:var(--pri)" onclick="RD.closeM()">Close</button>`)},closeM,
+ qr(l){modal(`<h3 style="margin:0 0 6px">${l} · Clock-in QR</h3><p class="sub">Print and stick this at the counter. Staff scan it to clock in.</p><div style="display:grid;place-items:center;padding:16px"><svg viewBox="0 0 21 21" width="180" height="180" style="background:#fff">${Array.from({length:441},(_,k)=>{const x=k%21,y=Math.floor(k/21);const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%14<7&&y%14<7)&&!(([1,5].includes(x%14)&&y%14>0&&y%14<6)||([1,5].includes(y%14)&&x%14>0&&x%14<6))):((x*7+y*13+l.length*3)%5<2);return on?`<rect x="${x}" y="${y}" width="1" height="1" fill="#1E2B45"/>`:""}).join("")}</svg></div><button class="bp" onclick="RD.closeM()">Close</button>`)},
+ clockIn(){$("#cam").click();setTimeout(()=>toast("✅ Clocked in at "+new Date().toLocaleTimeString("en-MY",{hour:"numeric",minute:"2-digit"})+" · Main Outlet"),400)},
+ logout,drawer};
+window.doLogin=doLogin;window.drawer=drawer;window.closeM=closeM;window.logout=logout;window.toast=toast;
+boot();
 }
 </script>
 </body>
