@@ -158,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div class="kick">Packages & pricing</div>
  <h2>Choose the package that fits</h2>
  <p class="sub">All prices are one-time payments. 3-month instalments available.</p>
- <div class="tabs" id="tabs"><button class="on" data-k="biz">Business</button><button data-k="tad">Kindergarten</button><button data-k="tas">Childcare</button><button data-k="fnb">Restaurant</button></div>
+ <div class="tabs" id="tabs"><button class="on" data-k="biz">Business</button><button data-k="tad">Kindergarten</button><button data-k="tas">Childcare</button><button data-k="fnb">Restaurant</button><button data-k="cli">Clinic</button></div>
  <div class="plans" id="plans"></div>
  <p class="pnote">Kindergarten & childcare prices are special rates for the first 5 customers. Full add-ons, warranty & terms: <a href="/Alaydrus_Price_List_Packages.pdf" target="_blank">download the PDF price list</a>.</p>
 </div></section>
@@ -251,7 +251,9 @@ const P={
       ["Complete","RM3,499","RM2,299",["Everything in Basic","Parent portal","Daily report to parents' phones","Automatic late-pickup charges"]],
       ["Premium","RM4,499","RM2,799",["Everything in Complete","Staff payroll","EPF · SOCSO · EIS","Collection reports"],1]],
  fnb:[["Restaurant Basic","","RM699",["Daily sales (cash, QR, e-wallet, delivery)","Expenses & petty cash","Supplier bills","Sales vs expenses report"]],
-      ["Restaurant Plus","","RM1,199",["Everything in Basic","Payroll (incl. hourly part-timers)","EPF · SOCSO · EIS","Shift clock-in","Owner dashboard"],1]]};
+      ["Restaurant Plus","","RM1,199",["Everything in Basic","Payroll (incl. hourly part-timers)","EPF · SOCSO · EIS","Shift clock-in","Owner dashboard"],1]],
+ cli:[["Clinic Basic","","RM949",["Attendance & payroll","EPF · SOCSO · EIS","Payslips","Clinic expenses & receipts","Annual summary for e-Filing"]],
+      ["Clinic Plus","","RM1,499",["Everything in Basic","Full-time, part-time & locum pay","Shift roster with staffing alerts","QR + selfie clock-in & leave","Allowances & OT","APC & licence expiry reminders"],1]]};
 function show(k){document.getElementById("plans").innerHTML=P[k].map(p=>`<div class="plan ${p[4]?"hl":""}">${p[4]?'<div class="bd">BEST VALUE</div>':""}<div class="nm">${p[0].toUpperCase()}</div><div class="was">${p[1]}</div><div class="pr">${p[2]}</div><ul>${p[3].map(f=>`<li>${f}</li>`).join("")}</ul></div>`).join("");
  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k))}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.k));show("biz");
