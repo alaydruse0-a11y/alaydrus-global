@@ -11,29 +11,59 @@
 <meta name="theme-color" content="#26282E">
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
+
 <style>
 :root{--ch:#26282E;--ch2:#30333A;--gd:#C9A15A;--gdl:#E9D3A4;--iv:#F7F4EE;--tx:#26282E;--tx2:#6B6E76;--ln:#E6E0D4;--em:#145C46;--pk:#D9709E;--bl:#5B84B8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--tx);background:#fff;line-height:1.55}
-a{color:inherit}img{max-width:100%;display:block}
+a{color:inherit}
+img{max-width:100%;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 .kick{color:var(--gd);font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:10px 0 12px;letter-spacing:-.01em}
 .sub{color:var(--tx2);font-size:17px;max-width:640px;margin:0}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;transition:.2s}
-.btn.g{background:var(--gd);color:var(--ch)}.btn.g:hover{background:#d8b273}
-.btn.o{border:1.5px solid #ffffff40;color:#fff}.btn.o:hover{border-color:var(--gd)}
-.btn.d{background:var(--ch);color:#fff}.btn.d:hover{background:#000}
-.btn.l{border:1.5px solid var(--ln);color:var(--tx)}.btn.l:hover{border-color:var(--gd)}
-/* nav */
+.btn.g{background:var(--gd);color:var(--ch)}
+.btn.g:hover{background:#d8b273}
+.btn.o{border:1.5px solid #ffffff40;color:#fff}
+.btn.o:hover{border-color:var(--gd)}
+.btn.d{background:var(--ch);color:#fff}
+.btn.d:hover{background:#000}
+.btn.l{border:1.5px solid var(--ln);color:var(--tx)}
+.btn.l:hover{border-color:var(--gd)}
+
+/* NAVIGATION */
 nav{position:sticky;top:0;z-index:20;background:#26282Ef2;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
 nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
-.brand img{width:40px;height:40px}.brand b{font-size:13px;letter-spacing:.16em}.brand small{display:block;color:var(--gd);font-size:10px;letter-spacing:.2em}
-nav .ln a{color:#ffffffc0;text-decoration:none;font-size:14px;margin-left:20px}nav .ln a:hover{color:#fff}
+.brand img{width:40px;height:40px}
+.brand b{font-size:13px;letter-spacing:.16em}
+.brand small{display:block;color:var(--gd);font-size:10px;letter-spacing:.2em}
+nav .ln a{color:#ffffffc0;text-decoration:none;font-size:14px;margin-left:20px}
+nav .ln a:hover{color:#fff}
 nav .btn{padding:10px 16px;font-size:14px}
-@media(max-width:860px){nav .ln{display:none}}
-/* hero */
+
+.mobile-toggle{display:none;border:1px solid #ffffff45;background:transparent;color:#fff;width:42px;height:42px;border-radius:10px;font-size:23px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
+.mobile-menu{display:none}
+
+@media(max-width:860px){
+ nav .wrap{gap:10px}
+ nav .ln{display:none}
+ .mobile-toggle{display:inline-flex;flex:none}
+ nav .btn{padding:9px 11px;font-size:13px;white-space:nowrap}
+ .brand{gap:7px}
+ .brand img{width:34px;height:34px}
+ .brand b{font-size:11px}
+ .brand small{font-size:8px}
+ .mobile-menu{position:absolute;top:68px;left:0;right:0;background:#26282E;border-bottom:1px solid #ffffff20;padding:10px 22px 18px;box-shadow:0 14px 24px #0004}
+ .mobile-menu.open{display:block}
+ .mobile-menu a{display:block;color:#ffffffd8;text-decoration:none;padding:12px 4px;border-bottom:1px solid #ffffff18;font-size:15px}
+ .mobile-menu a:last-child{border-bottom:0}
+ .mobile-menu a:active{color:var(--gd)}
+}
+
+/* HERO */
 .hero{background:var(--ch);color:#fff;position:relative;overflow:hidden;padding:80px 0 0}
 .hero:before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,#C9A15A30,transparent 65%);right:-200px;top:-260px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;position:relative}
@@ -46,27 +76,44 @@ nav .btn{padding:10px 16px;font-size:14px}
 .hero .vis{position:relative;padding-bottom:60px}
 .hero .vis .d{border-radius:14px;box-shadow:0 30px 80px #000a;border:6px solid #ffffff10;transform:perspective(1400px) rotateY(-8deg) rotateX(3deg)}
 .hero .vis .m{position:absolute;width:30%;right:-10px;bottom:20px;border-radius:18px;border:5px solid #15161a;box-shadow:0 20px 50px #000b}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:50px}.hero .vis .d{transform:none}}
-/* sections */
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:1fr}
+ .hero{padding-top:50px}
+ .hero .vis .d{transform:none}
+}
+
+/* SECTIONS */
 section{padding:90px 0}
 .alt{background:var(--iv)}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .grid4{grid-template-columns:1fr 1fr}
+ .grid3{grid-template-columns:1fr}
+}
 @media(max-width:540px){.grid4{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:24px;transition:.2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #26282E14}
 .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--iv);margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--tx2);font-size:14.5px}
-.card .from{margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);font-size:13px;color:var(--tx2)}.card .from b{color:var(--tx);font-size:20px;display:block}
-.card ul{margin:12px 0 0;padding:0;list-style:none}.card li{font-size:14px;padding:4px 0 4px 22px;position:relative}.card li:before{content:"✓";position:absolute;left:0;color:var(--gd);font-weight:800}
-.why .card{border:none;background:transparent;padding:0}.why .card:hover{transform:none;box-shadow:none}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--tx2);font-size:14.5px}
+.card .from{margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);font-size:13px;color:var(--tx2)}
+.card .from b{color:var(--tx);font-size:20px;display:block}
+.card ul{margin:12px 0 0;padding:0;list-style:none}
+.card li{font-size:14px;padding:4px 0 4px 22px;position:relative}
+.card li:before{content:"✓";position:absolute;left:0;color:var(--gd);font-weight:800}
+.why .card{border:none;background:transparent;padding:0}
+.why .card:hover{transform:none;box-shadow:none}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 .shot{border-radius:14px;border:1px solid var(--ln);box-shadow:0 20px 50px #26282E1c}
-.feat{list-style:none;padding:0;margin:22px 0 0}.feat li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--ln)}.feat li:before{content:"✓";position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--ch);color:var(--gd);font-size:12px;font-weight:800;display:grid;place-items:center}
-.feat b{display:block}.feat small{color:var(--tx2);font-size:14px}
-/* pricing */
+.feat{list-style:none;padding:0;margin:22px 0 0}
+.feat li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--ln)}
+.feat li:before{content:"✓";position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--ch);color:var(--gd);font-size:12px;font-weight:800;display:grid;place-items:center}
+.feat b{display:block}
+.feat small{color:var(--tx2);font-size:14px}
+
+/* PRICING */
 .price{background:var(--ch);color:#fff}
 .price .sub{color:#ffffffa8}
 .tabs{display:inline-flex;background:#ffffff12;border-radius:12px;padding:5px;margin-top:28px;flex-wrap:wrap}
@@ -81,53 +128,108 @@ section{padding:90px 0}
 .plan .pr{font-size:36px;font-weight:800;letter-spacing:-.02em}
 .plan.hl .pr{color:var(--gd)}
 .plan ul{list-style:none;padding:16px 0 0;margin:16px 0 0;border-top:1px solid #ffffff18}
-.plan li{font-size:14px;padding:5px 0 5px 22px;position:relative;color:#ffffffd8}.plan li:before{content:"✓";position:absolute;left:0;color:var(--gd);font-weight:800}
+.plan li{font-size:14px;padding:5px 0 5px 22px;position:relative;color:#ffffffd8}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--gd);font-weight:800}
 .pnote{margin-top:22px;color:#ffffffa0;font-size:14px}
 .pnote a{color:var(--gd)}
-/* steps */
+
+/* STEPS */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;counter-reset:s}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 .steps div{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:22px}
 .steps div:before{counter-increment:s;content:"0" counter(s);display:block;color:var(--gd);font-size:28px;font-weight:800;margin-bottom:6px}
-/* faq */
+
+/* FAQ */
 details{border-bottom:1px solid var(--ln);padding:18px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary:after{content:"+";color:var(--gd);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
+summary:after{content:"+";color:var(--gd);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
 details p{color:var(--tx2);margin:10px 0 0}
-/* cta */
+
+/* CTA */
 .final{background:var(--ch);color:#fff;text-align:center;position:relative;overflow:hidden}
 .final img.lg{width:90px;margin:0 auto 10px}
 .final .sub{margin:0 auto 28px;color:#ffffffb0}
-.adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin-top:30px}.ad{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px 18px}.ad span{font-size:22px;width:44px;height:44px;border-radius:12px;background:var(--iv);display:grid;place-items:center;flex:none}.ad div{flex:1}.ad b{display:block;font-size:15px}.ad small{color:var(--tx2);font-size:13px}.ad em{font-style:normal;font-weight:800;white-space:nowrap;color:var(--tx)}
+.adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin-top:30px}
+.ad{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.ad span{font-size:22px;width:44px;height:44px;border-radius:12px;background:var(--iv);display:grid;place-items:center;flex:none}
+.ad div{flex:1}
+.ad b{display:block;font-size:15px}
+.ad small{color:var(--tx2);font-size:13px}
+.ad em{font-style:normal;font-weight:800;white-space:nowrap;color:var(--tx)}
 footer{background:#1d1f24;color:#ffffff90;font-size:13px;padding:30px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px #0004;text-decoration:none;font-size:28px}
 .demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px}
 .demo a{display:block;text-decoration:none;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:22px;transition:.2s}
 .demo a:hover{border-color:var(--gd);transform:translateY(-2px)}
-.demo b{font-size:17px;display:block}.demo small{color:var(--tx2)}.demo span{display:block;margin-top:12px;color:var(--gd);font-weight:700;font-size:14px}
+.demo b{font-size:17px;display:block}
+.demo small{color:var(--tx2)}
+.demo span{display:block;margin-top:12px;color:var(--gd);font-weight:700;font-size:14px}
 </style>
 </head>
+
 <body>
 
-<nav><div class="wrap">
- <a class="brand" href="#"><img src="/img/logo_gold.png" alt="Logo Alaydrus Global Resources"><div><b>ALAYDRUS</b><small>GLOBAL RESOURCES</small></div></a>
- <div class="ln"><a href="#systems">Systems</a><a href="#pricing">Pricing</a><a href="#addons">Add-ons</a><a href="#demo">Demo</a><a href="#faq">FAQ</a><a href="/templates/">Excel Templates</a></div>
- <a class="btn g" href="https://wa.me/601155947648?text=Hi%2C%20I%27m%20interested%20in%20an%20Alaydrus%20web%20system" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-0.18em;margin-right:8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
-</div></nav>
+<nav>
+<div class="wrap">
+ <a class="brand" href="#">
+  <img src="/img/logo_gold.png" alt="Logo Alaydrus Global Resources">
+  <div><b>ALAYDRUS</b><small>GLOBAL RESOURCES</small></div>
+ </a>
 
-<header class="hero"><div class="wrap">
+ <div class="ln">
+  <a href="#systems">Systems</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#addons">Add-ons</a>
+  <a href="#demo">Demo</a>
+  <a href="#faq">FAQ</a>
+  <a href="/templates/">Excel Templates</a>
+ </div>
+
+ <a class="btn g" href="https://wa.me/601155947648?text=Hi%2C%20I%27m%20interested%20in%20an%20Alaydrus%20web%20system" target="_blank" rel="noopener">
+  WhatsApp
+ </a>
+
+ <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+ <a href="#systems">Systems</a>
+ <a href="#pricing">Pricing</a>
+ <a href="#addons">Add-ons</a>
+ <a href="#demo">Demo</a>
+ <a href="#faq">FAQ</a>
+ <a href="/templates/">Excel Templates</a>
+</div>
+</nav>
+
+<header class="hero">
+<div class="wrap">
  <div>
   <div class="kick">Web systems · Pay once</div>
   <h1>Run your business,<br><span>not your paperwork.</span></h1>
   <p>Fees, attendance, payroll, invoices and receipts in one system, built around how your kindergarten, childcare centre or company actually works. No monthly fees.</p>
-  <div class="cta"><a class="btn g" href="#pricing">View packages & pricing</a><a class="btn o" href="#demo">Try a demo</a></div>
-  <div class="chips"><span>💳 Pay once</span><span>🔒 Data in your own Google account</span><span>📱 Phone & laptop</span><span>🛠 30-day warranty</span></div>
+  <div class="cta">
+   <a class="btn g" href="#pricing">View packages & pricing</a>
+   <a class="btn o" href="#demo">Try a demo</a>
+  </div>
+  <div class="chips">
+   <span>💳 Pay once</span>
+   <span>🔒 Data in your own Google account</span>
+   <span>📱 Phone & laptop</span>
+   <span>🛠 30-day warranty</span>
+  </div>
  </div>
- <div class="vis"><img class="d" src="/img/biz_dash.jpg" alt="Sample system dashboard"><img class="m" src="/img/biz_m.jpg" alt="System on mobile"></div>
-</div></header>
+ <div class="vis">
+  <img class="d" src="/img/biz_dash.jpg" alt="Sample system dashboard">
+  <img class="m" src="/img/biz_m.jpg" alt="System on mobile">
+ </div>
+</div>
+</header>
 
-<section id="systems"><div class="wrap">
+<section id="systems">
+<div class="wrap">
  <div class="kick">Who it's for</div>
  <h2>A system built for your type of business</h2>
  <p class="sub">Not an Excel template. A real web system with logins for owners, staff, teachers and parents.</p>
@@ -137,9 +239,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="card"><div class="ic">🏢</div><h3>Small businesses</h3><p>Payroll, staff leave, quotations, invoices, receipts, petty cash & claims.</p><div class="from">From<b>RM799</b></div></div>
   <div class="card"><div class="ic">🍽</div><h3>Restaurants</h3><p>Daily sales, expenses & supplier bills, payroll for hourly part-timers.</p><div class="from">From<b>RM699</b></div></div>
  </div>
-</div></section>
+</div>
+</section>
 
-<section class="alt"><div class="wrap split">
+<section class="alt">
+<div class="wrap split">
  <div>
   <div class="kick">Why choose us</div>
   <h2>Every record organised. No more chasing one by one.</h2>
@@ -151,19 +255,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <li><b>Phone notifications</b><small>Add-on: alerts when a child arrives, a payment comes in or leave needs approval.</small></li>
   </ul>
  </div>
- <div><img class="shot" src="/img/tad_att.jpg" alt="Photo attendance with automatic time stamps"><img class="shot" src="/img/tad_fees.jpg" alt="Fees and receipts" style="margin-top:16px"></div>
-</div></section>
+ <div>
+  <img class="shot" src="/img/tad_att.jpg" alt="Photo attendance with automatic time stamps">
+  <img class="shot" src="/img/tad_fees.jpg" alt="Fees and receipts" style="margin-top:16px">
+ </div>
+</div>
+</section>
 
-<section id="pricing" class="price"><div class="wrap">
+<section id="pricing" class="price">
+<div class="wrap">
  <div class="kick">Packages & pricing</div>
  <h2>Choose the package that fits</h2>
  <p class="sub">All prices are one-time payments. 3-month instalments available.</p>
- <div class="tabs" id="tabs"><button class="on" data-k="biz">Business</button><button data-k="tad">Kindergarten</button><button data-k="tas">Childcare</button><button data-k="fnb">Restaurant</button><button data-k="cli">Clinic</button></div>
+ <div class="tabs" id="tabs">
+  <button class="on" data-k="biz">Business</button>
+  <button data-k="tad">Kindergarten</button>
+  <button data-k="tas">Childcare</button>
+  <button data-k="fnb">Restaurant</button>
+  <button data-k="cli">Clinic</button>
+ </div>
  <div class="plans" id="plans"></div>
  <p class="pnote">Kindergarten & childcare prices are special rates for the first 5 customers. Full add-ons, warranty & terms: <a href="/Alaydrus_Price_List_Packages.pdf" target="_blank">download the PDF price list</a>.</p>
-</div></section>
+</div>
+</section>
 
-<section id="addons"><div class="wrap">
+<section id="addons">
+<div class="wrap">
  <div class="kick">Add-ons</div>
  <h2>Add more when you need it</h2>
  <p class="sub">Add to any package, during the build or after you've started using the system.</p>
@@ -188,20 +305,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="ad"><span>➕</span><div><b>Additional students</b><small>Per 50 students / children above 100.</small></div><em>RM300</em></div>
  </div>
  <p style="color:var(--tx2);font-size:14px;margin-top:18px">30-day warranty included with every system. After that: minor fixes RM30 – 50, rate updates RM50 – 80, new features quoted by scope.</p>
-</div></section>
+</div>
+</section>
 
-<section id="demo" class="alt"><div class="wrap">
+<section id="demo" class="alt">
+<div class="wrap">
  <div class="kick">Try it yourself</div>
  <h2>Demos you can try on your phone</h2>
  <p class="sub">Sample data only. Sign in with the demo buttons on the login screen (PIN 123456).</p>
- <div class="demo"><a href="https://alaydrusglobal.my/demo-restaurant/" target="_blank" rel="noopener"><b>🍽 Restaurant demo</b><small>Daily & monthly pay, OT, late deduction, QR clock-in, leave, multi-location & food costing</small><span>Open demo →</span></a><a href="https://alaydrusglobal.my/demo-business/" target="_blank" rel="noopener"><b>🧾 Business demo</b><small>Payroll, HR, quotations, invoices and receipts</small><span>Open demo →</span></a>
+ <div class="demo">
+  <a href="https://alaydrusglobal.my/demo-restaurant/" target="_blank" rel="noopener"><b>🍽 Restaurant demo</b><small>Daily & monthly pay, OT, late deduction, QR clock-in, leave, multi-location & food costing</small><span>Open demo →</span></a>
+  <a href="https://alaydrusglobal.my/demo-business/" target="_blank" rel="noopener"><b>🧾 Business demo</b><small>Payroll, HR, quotations, invoices and receipts</small><span>Open demo →</span></a>
   <a href="https://alaydrusglobal.my/demo-tadika/" target="_blank" rel="noopener"><b>🎓 Kindergarten demo</b><small>Owner, teacher & parent · fees, attendance, results, payroll</small><span>Open demo →</span></a>
   <a href="https://alaydrusglobal.my/demo-taska/" target="_blank" rel="noopener"><b>🧸 Childcare demo</b><small>Owner, caregiver & parent · daily care log, fees, attendance, payroll</small><span>Open demo →</span></a>
   <a href="https://alaydrusglobal.my/demo-clinic/" target="_blank" rel="noopener"><b>🩺 Clinic demo</b><small>Doctors, nurses & locums · shift roster, allowances, APC expiry reminders</small><span>Open demo →</span></a>
  </div>
-</div></section>
+</div>
+</section>
 
-<section><div class="wrap">
+<section>
+<div class="wrap">
  <div class="kick">How it works</div>
  <h2>From first chat to a working system</h2>
  <div class="steps">
@@ -210,9 +333,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div><b>Build & demo</b><br><small style="color:var(--tx2)">We build, test and walk you through the system.</small></div>
   <div><b>Handover & training</b><br><small style="color:var(--tx2)">Pay the balance, get a short training & your 30-day warranty starts.</small></div>
  </div>
-</div></section>
+</div>
+</section>
 
-<section id="faq"><div class="wrap" style="max-width:820px">
+<section id="faq">
+<div class="wrap" style="max-width:820px">
  <div class="kick">FAQ</div>
  <h2>Frequently asked questions</h2>
  <details><summary>Are there really no monthly fees?</summary><p>Yes. You pay once for your package. After the 30-day warranty, you only pay if you need changes or new features.</p></details>
@@ -221,42 +346,88 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <details><summary>How many users can use it?</summary><p>There are no per-user charges. The systems are designed for small and medium businesses of up to around 100 staff.</p></details>
  <details><summary>How long does it take?</summary><p>It depends on the package and add-ons. We give you a timeline after the discovery call.</p></details>
  <details><summary>Is this a full accounting system or LHDN e-Invoice?</summary><p>No. The systems record sales, collections, expenses and payroll. Full financial statements and LHDN e-Invoicing should be handled by your accountant or a dedicated system.</p></details>
-</div></section>
+</div>
+</section>
 
-<section class="final"><div class="wrap">
+<section class="final">
+<div class="wrap">
  <img class="lg" src="/img/logo_gold.png" alt="">
  <h2>Let's talk about a system for your business</h2>
  <p class="sub">Tell us what slows you down: fees, payroll, invoices or attendance. We'll recommend the right package.</p>
- <a class="btn g" href="https://wa.me/601155947648?text=Hi%2C%20I%27m%20interested%20in%20an%20Alaydrus%20web%20system" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="vertical-align:-0.18em;margin-right:8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp us</a>
+ <a class="btn g" href="https://wa.me/601155947648?text=Hi%2C%20I%27m%20interested%20in%20an%20Alaydrus%20web%20system" target="_blank" rel="noopener">WhatsApp us</a>
  <a class="btn o" href="/Alaydrus_Price_List_Packages.pdf" target="_blank" style="margin-left:8px">Price list (PDF)</a>
-</div></section>
+</div>
+</section>
 
-<footer><div class="wrap">
+<footer>
+<div class="wrap">
  <span>© 2026 Alaydrus Global Resources (KT0599051-D) · Pontian, Johor</span>
  <span>WhatsApp +60 11-5594 7648 · Threads @nadia.alaydrus_ · <a href="/templates/" style="color:#C9A15A;text-decoration:none">Excel Templates</a> · <a href="/policies/" style="color:#C9A15A;text-decoration:none">Policies</a></span>
-</div></footer>
+</div>
+</footer>
 
-<a class="wa" href="https://wa.me/601155947648?text=Hi%2C%20I%27m%20interested%20in%20an%20Alaydrus%20web%20system" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<a class="wa" href="https://wa.me/601155947648?text=Hi%2C%20I%27m%20interested%20in%20an%20Alaydrus%20web%20system" target="_blank" rel="noopener" aria-label="WhatsApp">
+<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.173-1.289-.074-.124-.272-.347m-5.421-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+</svg>
+</a>
 
 <script>
 const P={
- biz:[["Payroll","","RM799",["Automatic salary calculation","EPF · SOCSO · EIS","Allowances, OT & deductions","PDF payslips","Monthly payroll report"]],
-      ["Billing","","RM899",["Quotation → Invoice → Receipt","Auto running numbers","Multiple users, tracked by creator","Automatic overdue list","PDF with your logo"]],
-      ["HR","","RM1,199",["Everything in Payroll","Staff portal (My HR)","Leave apply & approve","Staff attendance","Announcements"]],
-      ["Business","","RM1,699",["Everything in HR","Quotations, invoices & receipts","Automatic overdue list","Petty cash & expenses","Staff claims","Owner dashboard"],1]],
- tad:[["Basic","RM1,499","RM999",["Student records","Photo attendance","Monthly fees & receipts","Automatic outstanding list"]],
-      ["Complete","RM2,999","RM1,999",["Everything in Basic","Parent portal","Automatic late-pickup charges","PDF report cards","Teachers key in marks"]],
-      ["Premium","RM3,999","RM2,499",["Everything in Complete","Teacher & staff payroll","EPF · SOCSO · EIS","Collection reports","Owner dashboard"],1]],
- tas:[["Basic","RM1,999","RM1,299",["Child records","Photo attendance","Daily care log","Fees & receipts","Outstanding list"]],
-      ["Complete","RM3,499","RM2,299",["Everything in Basic","Parent portal","Daily report to parents' phones","Automatic late-pickup charges"]],
-      ["Premium","RM4,499","RM2,799",["Everything in Complete","Staff payroll","EPF · SOCSO · EIS","Collection reports"],1]],
- fnb:[["Restaurant Basic","","RM699",["Daily sales (cash, QR, e-wallet, delivery)","Expenses & petty cash","Supplier bills","Sales vs expenses report"]],
-      ["Restaurant Plus","","RM1,199",["Everything in Basic","Payroll (incl. hourly part-timers)","EPF · SOCSO · EIS","Shift clock-in","Owner dashboard"],1]],
- cli:[["Clinic Basic","","RM949",["Attendance & payroll","EPF · SOCSO · EIS","Payslips","Clinic expenses & receipts","Annual summary for e-Filing"]],
-      ["Clinic Plus","","RM1,499",["Everything in Basic","Full-time, part-time & locum pay","Shift roster with staffing alerts","QR + selfie clock-in & leave","Allowances & OT","APC & licence expiry reminders"],1]]};
-function show(k){document.getElementById("plans").innerHTML=P[k].map(p=>`<div class="plan ${p[4]?"hl":""}">${p[4]?'<div class="bd">BEST VALUE</div>':""}<div class="nm">${p[0].toUpperCase()}</div><div class="was">${p[1]}</div><div class="pr">${p[2]}</div><ul>${p[3].map(f=>`<li>${f}</li>`).join("")}</ul></div>`).join("");
- document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k))}
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.k));show("biz");
+ biz:[
+  ["Payroll","","RM799",["Automatic salary calculation","EPF · SOCSO · EIS","Allowances, OT & deductions","PDF payslips","Monthly payroll report"]],
+  ["Billing","","RM899",["Quotation → Invoice → Receipt","Auto running numbers","Multiple users, tracked by creator","Automatic overdue list","PDF with your logo"]],
+  ["HR","","RM1,199",["Everything in Payroll","Staff portal (My HR)","Leave apply & approve","Staff attendance","Announcements"]],
+  ["Business","","RM1,699",["Everything in HR","Quotations, invoices & receipts","Automatic overdue list","Petty cash & expenses","Staff claims","Owner dashboard"],1]
+ ],
+ tad:[
+  ["Basic","RM1,499","RM999",["Student records","Photo attendance","Monthly fees & receipts","Automatic outstanding list"]],
+  ["Complete","RM2,999","RM1,999",["Everything in Basic","Parent portal","Automatic late-pickup charges","PDF report cards","Teachers key in marks"]],
+  ["Premium","RM3,999","RM2,499",["Everything in Complete","Teacher & staff payroll","EPF · SOCSO · EIS","Collection reports","Owner dashboard"],1]
+ ],
+ tas:[
+  ["Basic","RM1,999","RM1,299",["Child records","Photo attendance","Daily care log","Fees & receipts","Outstanding list"]],
+  ["Complete","RM3,499","RM2,299",["Everything in Basic","Parent portal","Daily report to parents' phones","Automatic late-pickup charges"]],
+  ["Premium","RM4,499","RM2,799",["Everything in Complete","Staff payroll","EPF · SOCSO · EIS","Collection reports"],1]
+ ],
+ fnb:[
+  ["Restaurant Basic","","RM699",["Daily sales (cash, QR, e-wallet, delivery)","Expenses & petty cash","Supplier bills","Sales vs expenses report"]],
+  ["Restaurant Plus","","RM1,199",["Everything in Basic","Payroll (incl. hourly part-timers)","EPF · SOCSO · EIS","Shift clock-in","Owner dashboard"],1]
+ ],
+ cli:[
+  ["Clinic Basic","","RM949",["Attendance & payroll","EPF · SOCSO · EIS","Payslips","Clinic expenses & receipts","Annual summary for e-Filing"]],
+  ["Clinic Plus","","RM1,499",["Everything in Basic","Full-time, part-time & locum pay","Shift roster with staffing alerts","QR + selfie clock-in & leave","Allowances & OT","APC & licence expiry reminders"],1]
+ ]
+};
+
+function show(k){
+ document.getElementById("plans").innerHTML=P[k].map(p=>`<div class="plan ${p[4]?"hl":""}">${p[4]?'<div class="bd">BEST VALUE</div>':""}<div class="nm">${p[0].toUpperCase()}</div><div class="was">${p[1]}</div><div class="pr">${p[2]}</div><ul>${p[3].map(f=>`<li>${f}</li>`).join("")}</ul></div>`).join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k))
+}
+
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.k));
+show("biz");
+
+/* MOBILE HAMBURGER MENU */
+const mobileToggle=document.getElementById("mobileToggle");
+const mobileMenu=document.getElementById("mobileMenu");
+
+if(mobileToggle&&mobileMenu){
+ mobileToggle.addEventListener("click",()=>{
+  const isOpen=mobileMenu.classList.toggle("open");
+  mobileToggle.setAttribute("aria-expanded",String(isOpen));
+  mobileToggle.setAttribute("aria-label",isOpen?"Close navigation menu":"Open navigation menu");
+  mobileToggle.textContent=isOpen?"×":"☰";
+ });
+
+ mobileMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  mobileMenu.classList.remove("open");
+  mobileToggle.setAttribute("aria-expanded","false");
+  mobileToggle.setAttribute("aria-label","Open navigation menu");
+  mobileToggle.textContent="☰";
+ }));
+}
 </script>
+
 </body>
 </html>
