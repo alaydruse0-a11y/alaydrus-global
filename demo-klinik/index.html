@@ -4456,3 +4456,19 @@ function demoPdf(id) {
   }));
 }
 </script>
+<script>
+// Payslip PDF: one A4 page (v2)
+function demoPdf(id) {
+  return api('api_payslipHtml', S.token, id).then(r => new Promise((res, rej) => {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:2400px;height:1500px;border:0';
+    const s = '<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>' +
+      '<script>window.onload=function(){try{var b=document.body,W=794;b.style.width=W+"px";while(b.scrollHeight>W*1.41&&W<2400){W+=20;b.style.width=W+"px";}html2pdf().set({margin:0,filename:' + JSON.stringify(r.name) + ',image:{type:"jpeg",quality:0.96},html2canvas:{scale:2,useCORS:true,width:W,windowWidth:W},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:[]}}).from(b).save().then(function(){parent.postMessage("pdfdone","*")},function(){parent.postMessage("pdffail","*")})}catch(e){parent.postMessage("pdffail","*")}}<\/script>';
+    f.srcdoc = r.html.replace('</body>', s + '</body>');
+    const done = ok => { removeEventListener('message', h); clearTimeout(t); setTimeout(() => f.remove(), 1500); ok ? res() : rej(new Error('pdf')); };
+    const h = e => { if (e.data === 'pdfdone') done(true); else if (e.data === 'pdffail') done(false); };
+    const t = setTimeout(() => done(false), 25000);
+    addEventListener('message', h); document.body.appendChild(f);
+  }));
+}
+</script>
