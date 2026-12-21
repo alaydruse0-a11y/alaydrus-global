@@ -137,6 +137,7 @@ const CHIP = {
  "fnbfull": "https://pay.chip-in.asia/alaydrusfnbfull",
 };
 const EMAIL = "alaydruse0@gmail.com";
+const ORDERS = "https://script.google.com/macros/s/AKfycbwoFM3MgjZdpGyfjveHR_bPOSbUMk7bABDJm80qyQhr197rBUywQBq6JQJp1O7OYPbX/exec";
 const BANK = {name:"Maybank", holder:"ALAYDRUS GLOBAL RESOURCES", acc:"5620 8578 3675"};
 
 const CATS = [
@@ -213,27 +214,25 @@ function openM(id, pre){
   $("cs").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.c === col); b.onclick = () => { col = b.dataset.c; $("cs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }; });
   const link = CHIP[id];
   $("pay").innerHTML = link
-    ? `<b>PAYMENT</b>After you send your order, you will be taken to our secure online payment page (FPX online banking).`
+    ? `<b>PAYMENT</b>After you tap the button below, you will be taken to our secure online payment page (FPX online banking). Your template will be emailed to you within 1 working day.`
     : `<b>PAYMENT BY BANK TRANSFER</b>${BANK.name} · ${BANK.holder}<div class="acc">${BANK.acc}</div>Amount: <strong>RM${it.p}</strong>. Please reply to your order email with the transfer receipt.`;
-  $("go").textContent = link ? "Continue to payment" : "Send my order";
+  $("go").textContent = link ? "Continue to payment" : "Send my order"; $("go").disabled = false;
   $("er").textContent = ""; $("form").style.display = ""; $("done").classList.remove("on");
   $("md").classList.add("on"); document.body.style.overflow = "hidden";
 }
 function closeM(){ $("md").classList.remove("on"); document.body.style.overflow = ""; }
 $("md").addEventListener("click", e => { if (e.target.id === "md") closeM(); });
 function order(){
-  const n = $("fn").value.trim(), e = $("fe").value.trim(), p = $("fp").value.trim(), it = ITEMS[cur];
+  const n = $("fn").value.trim(), e = $("fe").value.trim(), p = $("fp").value.trim(), it = ITEMS[cur], link = CHIP[cur];
   if (!col) return $("er").textContent = "Please choose a colour theme.";
   if (!n) return $("er").textContent = "Please enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return $("er").textContent = "Please enter a valid email address.";
-  const subj = `Template order: ${it.n} (${col})`;
-  const body = `Hi Alaydrus Global Resources,\n\nI would like to order:\n\nTemplate: ${it.n}\nColour: ${col}\nPrice: RM${it.p}\n\nName: ${n}\nEmail: ${e}\nPhone: ${p || "-"}\n\n${CHIP[cur] ? "I am paying online now." : "I will transfer to Maybank 562085783675 and attach the receipt."}\n\nThank you.`;
-  if (CHIP[cur]) window.open(CHIP[cur], "_blank");
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  const data = JSON.stringify({item: it.n, colour: col, price: it.p, name: n, email: e, phone: p, online: !!link});
+  try { fetch(ORDERS, {method: "POST", mode: "no-cors", keepalive: true, headers: {"Content-Type": "text/plain"}, body: data}); } catch (_) {}
+  $("go").disabled = true;
+  if (link) { $("go").textContent = "Taking you to secure payment…"; setTimeout(() => { location.href = link; }, 900); return; }
   $("form").style.display = "none"; $("done").classList.add("on");
-  $("dmsg").innerHTML = CHIP[cur]
-    ? `Your email app has opened with your order. Send it, then complete the payment in the new tab. We will email <b>${esc(it.n)}</b> (${col}) to <b>${esc(e)}</b> within 1 working day.`
-    : `Your email app has opened with your order. Send it, transfer <b>RM${it.p}</b> to ${BANK.name} <b>${BANK.acc}</b> and reply with the receipt. We will email <b>${esc(it.n)}</b> (${col}) to <b>${esc(e)}</b> within 1 working day.<br><br>If your email app did not open, email us at <b>${EMAIL}</b>.`;
+  $("dmsg").innerHTML = `Thank you! We have received your order. Please transfer <b>RM${it.p}</b> to ${BANK.name} <b>${BANK.acc}</b> and email the receipt to <b>${EMAIL}</b>. We will email <b>${esc(it.n)}</b> (${col}) to <b>${esc(e)}</b> within 1 working day.`;
 }
 </script>
 </body>
