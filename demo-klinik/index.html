@@ -4417,3 +4417,26 @@ window.addEventListener('load', () => {
   document.body.appendChild(d);
 });
 </script></body></html>
+<script>
+// Payslip PDF in the demo: build the PDF in the browser from the payslip page
+function demoPdf(id) {
+  return api('api_payslipHtml', S.token, id).then(r => new Promise((res, rej) => {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0';
+    const s = '<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>' +
+      '<script>window.onload=function(){try{html2pdf().set({margin:6,filename:' + JSON.stringify(r.name) + ',image:{type:"jpeg",quality:0.96},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(document.body).save().then(function(){parent.postMessage("pdfdone","*")},function(){parent.postMessage("pdffail","*")})}catch(e){parent.postMessage("pdffail","*")}}<\/script>';
+    f.srcdoc = r.html.replace('</body>', s + '</body>');
+    const done = ok => { removeEventListener('message', h); clearTimeout(t); setTimeout(() => f.remove(), 1500); ok ? res() : rej(new Error('pdf')); };
+    const h = e => { if (e.data === 'pdfdone') done(true); else if (e.data === 'pdffail') done(false); };
+    const t = setTimeout(() => done(false), 25000);
+    addEventListener('message', h); document.body.appendChild(f);
+  }));
+}
+window.dlSlip = async function (id) {
+  const b = $('#dlBtn'); if (b) { b.disabled = true; b.textContent = 'Preparing…'; }
+  try { await demoPdf(id); toast('Payslip downloaded'); }
+  catch (e) { toast('Could not create the PDF. Please check your internet connection and try again.', true); }
+  finally { if (b) { b.disabled = false; b.textContent = 'Download PDF'; } }
+};
+window.slipPdf = function (id) { return window.dlSlip(id); };
+</script>
