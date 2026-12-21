@@ -188,7 +188,7 @@ const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const ITEMS = {};
 $("cats").innerHTML = CATS.map(([h,list]) => `<div class="cat"><h3>${esc(h)}</h3><div class="tg">${list.map(([id,slug,n,d,p,o]) => {
   ITEMS[id] = {n,p,slugs:[slug]};
-  return `<div class="tp">${BASE?`<button class="th" onclick="openP('${id}')" aria-label="Preview ${esc(n)}"><img src="${img(slug,"Coral",1)}" alt="${esc(n)} template preview" loading="lazy"></button>`:''}<h4>${esc(n)}${o?'<span class="tag">LAUNCH PRICE</span>':''}</h4><p>${esc(d)}</p><div class="row"><div class="pr">${o?`<s>RM${o}</s>`:''}RM${p}</div><span>${BASE?`<button class="pv" onclick="openP('${id}')">Preview</button>`:''}<button class="buy" onclick="openM('${id}')">Buy now</button></span></div></div>`;
+  return `<div class="tp">${BASE?`<button class="th" onclick="openP('${id}')" aria-label="Preview ${esc(n)}"><img src="${img(slug,"Navy",1)}" alt="${esc(n)} template preview" loading="lazy"></button>`:''}<h4>${esc(n)}${o?'<span class="tag">LAUNCH PRICE</span>':''}</h4><p>${esc(d)}</p><div class="row"><div class="pr">${o?`<s>RM${o}</s>`:''}RM${p}</div><span>${BASE?`<button class="pv" onclick="openP('${id}')">Preview</button>`:''}<button class="buy" onclick="openM('${id}')">Buy now</button></span></div></div>`;
 }).join("")}</div></div>`).join("");
 $("bund").innerHTML = BUNDLES.map(([id,n,p,o,inc,d,hl]) => {
   ITEMS[id] = {n,p,inc:inc.map(k=>ITEMS[k].n),slugs:inc.map(k=>ITEMS[k].slugs[0]),names:inc.map(k=>ITEMS[k].n)};
@@ -196,7 +196,7 @@ $("bund").innerHTML = BUNDLES.map(([id,n,p,o,inc,d,hl]) => {
 }).join("");
 $("sw").innerHTML = '<span style="border:0;background:none;padding-left:0">Available in:</span>' + COLOURS.map(([n,c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
 
-let pid = null, pcol = "Coral";
+let pid = null, pcol = "Navy";
 function openP(id){
   pid = id; $("pt").textContent = ITEMS[id].n;
   $("pcs").innerHTML = COLOURS.map(([n,c]) => `<button type="button" data-c="${n}"><i style="background:${c}${n==="Black Gold"?";box-shadow:0 0 0 2px #C8A24A inset":""}"></i>${n}</button>`).join("");
