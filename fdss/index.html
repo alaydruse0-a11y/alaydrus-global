@@ -246,7 +246,7 @@ textarea{min-height:76px;resize:vertical}
  <div class="kick">Promosi Ramadan</div>
  <h2>Pilih Pakej Anda</h2>
  <p class="sub">Miliki <i>Fiqh di Serambi Surau</i> dan manfaatkan peluang penjimatan melalui pakej pembelian yang disediakan. Setiap naskhah disertakan penanda buku eksklusif secara percuma. Harga termasuk kos penghantaran mengikut kawasan pilihan.</p>
- <div class="rg" id="rg"><button class="on" data-r="sm">Semenanjung</button><button data-r="ss">Sabah, Sarawak &amp; Labuan</button></div>
+ <div class="rg" id="rg"><button class="on" data-r="sm">Semenanjung</button><button data-r="ss">Sabah &amp; Sarawak</button></div>
  <div class="pc" id="pc"></div>
  <div class="gb"><img src="fdss-img/fdss-img/bookmark.webp" alt="Penanda buku eksklusif Fiqh di Serambi Surau, depan dan belakang" loading="lazy" onerror="this.remove()"><div><div class="kick">Hadiah percuma</div><h3>Penanda Buku Eksklusif</h3><p>Setiap naskhah <i>Fiqh di Serambi Surau</i> disertakan penanda buku eksklusif dua muka yang direka khas selaras dengan rekaan kulit buku.</p></div></div>
 </div></section>
@@ -318,7 +318,7 @@ render();
 function fillStates(){ $("fs").innerHTML = '<option value="">Pilih negeri</option>' + (region==="sm"?STATES_SM:STATES_SS).map(s=>`<option>${s}</option>`).join(""); }
 function openM(q){
  qty = q; fillStates();
- $("sn").textContent = `${q} buku · ${region==="sm"?"Semenanjung":"Sabah, Sarawak & Labuan"}`;
+ $("sn").textContent = `${q} buku · ${region==="sm"?"Semenanjung":"Sabah & Sarawak"}`;
  $("sp").textContent = "RM" + rm(total(q, region));
  $("er").textContent = ""; $("go").disabled = false; $("go").textContent = "Teruskan ke bayaran";
  $("mo").classList.add("on");
