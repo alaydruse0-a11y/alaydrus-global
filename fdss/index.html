@@ -368,7 +368,7 @@ let PF=null,isOpen=false,loading=false;const LAST=22,END=23;
 const im=s=>'<img src="'+s+'" alt="">';
 const pg=(h,c,hard)=>'<div class="fp '+(c||"")+'"'+(hard?' data-density="hard"':'')+'>'+h+'</div>';
 const L1='<img src="buku/k20.webp" alt=""><div class="rdl"><div class="lk">🔒</div><h4>Sambungannya dalam buku</h4><p>Apakah tiga rukun niat puasa yang dimaksudkan Tok Imam Saleh?</p></div>';
-const L2='<img src="buku/k21.webp" alt=""><div class="rdl"><h4>Ikuti kisah penuh 13 episod</h4><p>Dari sahur pertama hingga Syawal di serambi Surau Al-Hidayah.</p><a href="#harga" class="rdgo">Dapatkan naskhah anda</a><small>Dari RM25.99 · Percuma penanda buku</small></div>';
+const L2='<img src="buku/k21.webp" alt=""><div class="rdl"><h4>Ikuti kisah penuh 13 episod</h4><p>Dari sahur pertama hingga Syawal di Kampung Tanjung Senja.</p><a href="#harga" class="rdgo">Dapatkan naskhah anda</a><small>Dari RM25.99 · Percuma penanda buku</small></div>';
 const pages=()=>{const a=[pg(im("book-front.webp"),"",1),pg("","fpb")];for(let i=1;i<=19;i++)a.push(pg(im("buku/m"+i+".webp")));a.push(pg(L1),pg(L2),pg(im("book-back.webp"),"",1));return a.join("")};
 const state=i=>{const po=PF&&PF.getOrientation()==="portrait";fb.classList.toggle("po",po);fb.classList.toggle("lo",!po&&i>0&&i<END);fb.classList.toggle("ed",i>=END);H.textContent=i>=END?"Buku ditutup · selak kulit untuk buka semula":i===0?(isOpen?"Tekan kulit buku untuk buka":""):i>=LAST-1?"🔒 Sedutan tamat":(innerWidth<900?"Tekan bucu untuk selak · cubit skrin untuk zoom":"Tekan atau tarik bucu muka surat untuk selak")};
 const build=()=>{const w=bk.offsetWidth,h=Math.round(w*1.398);const wide=innerWidth>=900;const pw=wide?w:Math.min(w,Math.floor((innerWidth-40)/2)),ph=Math.round(pw*1.398);
