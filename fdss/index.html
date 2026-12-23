@@ -140,7 +140,7 @@ textarea{min-height:76px;resize:vertical}
 
 <nav><div class="wrap">
  <a href="#"><img class="lg" src="logo.webp" alt="HaziqVerse"></a>
- <div class="ln"><a href="#sinopsis">Sinopsis</a><a href="#kenapa">Keistimewaan</a><a href="#testimoni">Testimoni</a><a href="#penulis">Penulis</a><a href="/">Laman Utama</a><a href="#harga" class="btn g">Tempah Sekarang</a></div>
+ <div class="ln"><a href="#sinopsis">Sinopsis</a><a href="#kenapa">Keistimewaan</a><a href="#testimoni">Testimoni</a><a href="#penulis">Penulis</a><a href="/">Laman Utama</a><a href="#harga" class="btn g">Beli Sekarang</a></div>
  <button class="hb" aria-label="Menu" onclick="$('mm').classList.toggle('on')"><span></span></button>
 </div></nav>
 <div class="mm" id="mm" onclick="if(event.target.closest('a'))this.classList.remove('on')">
@@ -150,7 +150,7 @@ textarea{min-height:76px;resize:vertical}
  <a class="i" href="#penulis">Penulis &amp; Pentashih<small>Siapa di sebalik buku ini</small></a>
  <a class="i" href="#soalan">Soalan Lazim<small>Penghantaran &amp; bayaran</small></a>
  <a class="i" href="/">Alaydrus Global Resources<small>Kembali ke laman utama</small></a>
- <a class="btn g" href="#harga">Tempah Sekarang</a>
+ <a class="btn g" href="#harga">Beli Sekarang</a>
 </div>
 
 <header class="hero"><div class="wrap">
@@ -161,7 +161,7 @@ textarea{min-height:76px;resize:vertical}
   <p class="lead">Sebuah novel fiksyen yang mengetengahkan ilmu fiqh Ramadan melalui kisah kehidupan masyarakat kampung, dengan pelbagai persoalan tentang ibadah puasa yang dibahaskan berdasarkan panduan syarak.</p>
   <div class="pr"><b>RM25.99</b><s>RM40.00</s><span>Jimat RM14</span></div>
   <div class="gift"><b>PERCUMA</b> penanda buku eksklusif untuk setiap naskhah</div>
-  <div class="cta"><a class="btn g" href="#harga">Tempah Sekarang</a><a class="btn o" href="#sinopsis">Baca Sinopsis</a></div>
+  <div class="cta"><a class="btn g" href="#harga">Beli Sekarang</a><a class="btn o" href="#sinopsis">Baca Sinopsis</a></div>
   <div class="chips"><span>Percuma Penanda Buku</span><span>Ditashih oleh Pakar Fiqh</span><span>13 Episod</span><span>Pembayaran Dalam Talian (FPX)</span><span>Penghantaran ke Seluruh Malaysia</span></div>
  </div>
  <div class="bk3"><div class="bk" id="bk" role="button" tabindex="0" aria-label="Pusing buku untuk melihat kulit belakang">
@@ -262,9 +262,9 @@ textarea{min-height:76px;resize:vertical}
 <section id="soalan"><div class="wrap fq">
  <div class="kick">Soalan Lazim</div>
  <h2>Maklumat Pembelian &amp; Penghantaran</h2>
- <p class="sub">Segala maklumat yang perlu diketahui sebelum membuat tempahan <i>Fiqh di Serambi Surau</i>.</p>
- <details><summary>Adakah setiap pembelian disertakan hadiah percuma?</summary><p>Ya. Setiap naskhah <i>Fiqh di Serambi Surau</i> disertakan penanda buku eksklusif tanpa sebarang caj tambahan. Jumlah penanda buku yang diterima adalah berdasarkan bilangan naskhah yang ditempah.</p></details>
- <details><summary>Bilakah pesanan akan diproses dan dihantar?</summary><p>Pesanan akan diproses setelah pembayaran berjaya disahkan. Penghantaran akan dibuat melalui perkhidmatan kurier ke alamat yang didaftarkan semasa proses tempahan.</p></details>
+ <p class="sub">Segala maklumat yang perlu diketahui sebelum membuat pembelian <i>Fiqh di Serambi Surau</i>.</p>
+ <details><summary>Adakah setiap pembelian disertakan hadiah percuma?</summary><p>Ya. Setiap naskhah <i>Fiqh di Serambi Surau</i> disertakan penanda buku eksklusif tanpa sebarang caj tambahan. Jumlah penanda buku yang diterima adalah berdasarkan bilangan naskhah yang dibeli.</p></details>
+ <details><summary>Bilakah pesanan akan diproses dan dihantar?</summary><p>Pesanan akan diproses setelah pembayaran berjaya disahkan. Penghantaran akan dibuat melalui perkhidmatan kurier ke alamat yang didaftarkan semasa proses pembelian.</p></details>
  <details><summary>Berapakah tempoh penghantaran bagi setiap pesanan?</summary><p>Tempoh penghantaran bergantung kepada lokasi penerima, jadual operasi kurier dan keadaan logistik semasa. Sebarang perkembangan berkaitan penghantaran boleh dirujuk melalui maklumat penjejakan yang disediakan.</p></details>
  <details><summary>Apakah kaedah pembayaran yang diterima?</summary><p>Pembayaran boleh dibuat secara dalam talian melalui kemudahan FPX yang disediakan pada halaman pembayaran.</p></details>
  <details><summary>Adakah pembelian secara tunai semasa penghantaran (COD) disediakan?</summary><p>Buat masa ini, pihak kami hanya menerima pembayaran secara dalam talian melalui kaedah pembayaran yang disediakan di laman web.</p></details>
@@ -318,7 +318,7 @@ function render(){
  $("pc").innerHTML = [1,2,3].map(q => `<div class="pk ${q===3?'hl':''}">${q===3?'<div class="bd">PALING BERBALOI</div>':''}
   <div class="q">${q} BUKU</div><div class="o">Harga asal <s>RM${rm(40*q)}</s></div><div class="b"><small>RM</small>${rm(BOOK[q])}</div><div class="e">${sav[q]}</div><div class="fg">+ ${q} penanda buku percuma</div>
   <div class="t">Jumlah termasuk pos<br><s class="os">RM${Math.round(40*q+total(q,region)-BOOK[q])}</s> <b>RM${rm(total(q,region))}</b></div>
-  <button class="btn ${q===3?'m':'g'}" onclick="openM(${q})">Tempah ${q} buku</button></div>`).join("");
+  <button class="btn ${q===3?'m':'g'}" onclick="openM(${q})">Beli ${q} buku</button></div>`).join("");
 }
 $("rg").querySelectorAll("button").forEach(b => b.onclick = () => { region = b.dataset.r; $("rg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b)); render(); });
 render();
