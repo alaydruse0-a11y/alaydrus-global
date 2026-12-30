@@ -194,7 +194,7 @@ const STAFF=[
  ["Danish Irfan","Kitchen Helper",1,"D",80,20,0,0,0],["Farah Nadia","Outlet Supervisor",2,"M",2300,0,0,0,0]];
 const LATE_FINE=10, GRACE=5;
 function pay(s){const [n,r,l,t,rate,d,ot,late,adv]=s;const basic=t==="D"?rate*d:rate;const hr=t==="D"?rate/8:rate/26/8;const otp=ot*hr*1.5;const gross=basic+otp;
- const epf=Math.round(gross*.11),socso=+(gross*.005).toFixed(2),eis=+(gross*.002).toFixed(2),lf=late*LATE_FINE;
+ const epf=Math.round(gross*.11),socso=+(gross*.005).toFixed(2),eis=+(gross*.002).toFixed(2),lf=0;
  return {basic,otp,gross,epf,socso,eis,lf,adv,net:gross-epf-socso-eis-lf-adv,hr}}
 
 /* sales last 7 days per location: [cash, QR, e-wallet, delivery] */
@@ -249,7 +249,7 @@ const V={
  <div class="qa"><button onclick="RD.go('sales')">${ico("plus")} Daily sales</button><button onclick="RD.go('exp')">${ico("plus")} Expense</button><button onclick="RD.go('leave')">Leave</button></div>
  <div class="stats">${st("Sales (7 days)",rm(s),"Cash · QR · e-wallet · delivery","var(--ok)",1)}${st("Expenses",rm(e),"Incl. petty cash","var(--rd)",1)}
  ${st("Net before payroll",rm(s-e),"Sales − expenses",s-e>=0?"var(--ok)":"var(--rd)",1)}${st("Payroll (net)",rm(p),"December · estimate","",1)}
- ${st("Late today",late,`After 10:${String(GRACE).padStart(2,"0")} am / 7:${String(GRACE).padStart(2,"0")} am · RM${LATE_FINE} each`,"var(--am)")}${st("Leave to approve",LEAVE.filter(l=>l.s==="Pending").length,"Waiting for you","")}
+ ${st("Late today",late,`After 10:${String(GRACE).padStart(2,"0")} am / 7:${String(GRACE).padStart(2,"0")} am`,"var(--am)")}${st("Leave to approve",LEAVE.filter(l=>l.s==="Pending").length,"Waiting for you","")}
  ${st("Bills due",BILLS.filter(b=>b.st!=="Paid").length,rm(BILLS.filter(b=>b.st!=="Paid").reduce((a,b)=>a+b.a,0)),"var(--rd)")}${st("Menu items at risk",bad.length,"Food cost above 40%",bad.length?"var(--rd)":"var(--ok)")}</div>
  <div class="cols"><div class="card"><h3>By location</h3>${LOC.map((l,i)=>{const ss=i===0?SALES.reduce((a,_,k)=>a+daySales(k),0):0,ee=EXP.filter(x=>x.l===i).reduce((a,x)=>a+x.a,0);
   return `<div class="row"><div>${l}<small>${STAFF.filter(x=>x[2]===i).length} staff${i===2?" · opens Jan 2027":""}${i===1?" · supplies outlets":""}</small></div><div style="text-align:right"><b>${rm(ss-ee)}</b><small>Sales ${rm(ss)} · Exp ${rm(ee)}</small></div></div>`}).join("")}</div>
@@ -283,15 +283,15 @@ const V={
  <div class="grid3">${LOC.map((l,i)=>`<div class="card"><h3>${l} ${i===2?chip("Opens Jan 2027","c-am"):chip("Active")}</h3><div class="row"><span>Staff</span><b>${STAFF.filter(s=>s[2]===i).length}</b></div><div class="row"><span>Shift start</span><b>${i===1?"7:00 am":"10:00 am"}</b></div><div class="row"><span>Clock-in QR</span><button class="mini o" onclick="RD.qr('${l}')">Show QR</button></div></div>`).join("")}</div>`,
  staff:()=>`<h1 class="t">Staff</h1><p class="sub">${STAFF.length} staff · daily-rate and monthly staff in one system.</p>${locSel()}
  <div class="card">${STAFF.filter(s=>inLoc(s[2])).map(s=>`<div class="row"><div class="who">${ini(s[0])}<div>${s[0]}<small>${s[1]} · ${LOC[s[2]]}</small></div></div><div style="text-align:right">${s[3]==="D"?chip("RM"+s[4]+" / day","c-bl"):chip(rm(s[4])+" / month","c-gy")}</div></div>`).join("")}</div>`,
- att:()=>`<h1 class="t">Attendance</h1><p class="sub">Today · QR + selfie clock-in. Late after ${GRACE} minutes = RM${LATE_FINE} deduction.</p>${locSel()}
- <div class="card">${ATT.filter(a=>inLoc(STAFF[a[0]][2])).map(a=>{const s=STAFF[a[0]];return `<div class="row"><div class="who">${ini(s[0])}<div>${s[0]}<small>${LOC[s[2]]} · in ${a[1]} · 📷 selfie</small></div></div>${a[2]>GRACE?chip("Late "+a[2]+" min · −RM"+LATE_FINE,"c-rd"):a[2]>0?chip("Within grace"):chip("On time")}</div>`}).join("")}</div>`,
+ att:()=>`<h1 class="t">Attendance</h1><p class="sub">Today · QR + selfie clock-in. Marked late after ${GRACE} minutes.</p>${locSel()}
+ <div class="card">${ATT.filter(a=>inLoc(STAFF[a[0]][2])).map(a=>{const s=STAFF[a[0]];return `<div class="row"><div class="who">${ini(s[0])}<div>${s[0]}<small>${LOC[s[2]]} · in ${a[1]} · 📷 selfie</small></div></div>${a[2]>GRACE?chip("Late "+a[2]+" min","c-rd"):a[2]>0?chip("Within grace"):chip("On time")}</div>`}).join("")}</div>`,
  roster:()=>`<h1 class="t">Shift Roster</h1><p class="sub">Main Outlet · 21 – 27 Dec. M = 10am–6pm, E = 2pm–10pm. <span class="chip c-am">Add-on</span></p>
  <div class="card scroll"><table class="tb"><tr><th>Staff</th>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<th>${d}</th>`).join("")}</tr>${ROSTER.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td>${x==="Off"?chip("Off","c-gy"):chip(x,x==="M"?"c-bl":"c-am")}</td>`).join("")}</tr>`).join("")}</table></div>`,
  leave:()=>`<h1 class="t">Leave</h1><p class="sub">Staff apply from their phone. You approve here.</p>
  <div class="card">${LEAVE.map((l,i)=>`<div class="row"><div>${l.n}<small>${l.t} · ${l.d}</small></div>${l.s==="Pending"?`<span><button class="mini" onclick="RD.lv(${i},'Approved')">Approve</button> <button class="mini r" onclick="RD.lv(${i},'Rejected')">Reject</button></span>`:chip(l.s,l.s==="Approved"?"":"c-rd")}</div>`).join("")}</div>`,
- pay:()=>`<h1 class="t">Payroll</h1><p class="sub">December 2026 · OT 1.5× hourly · late RM${LATE_FINE}/day · advance deducted. EPF/SOCSO/EIS shown as estimates.</p>${locSel()}
- <div class="card scroll"><table class="tb"><tr><th>Staff</th><th>Basic</th><th>OT</th><th>Late</th><th>Advance</th><th>EPF/SOCSO/EIS</th><th>Net</th><th></th></tr>
- ${STAFF.map((s,i)=>[s,i]).filter(([s])=>inLoc(s[2])&&s[5]>0).map(([s,i])=>{const p=pay(s);return `<tr><td>${s[0]}<br><small style="color:var(--tx2)">${s[3]==="D"?`RM${s[4]} × ${s[5]} days`:"Monthly"}</small></td><td>${rm(p.basic)}</td><td>${s[6]}h · ${rm(p.otp)}</td><td>${s[7]?"−"+rm(p.lf):"–"}</td><td>${s[8]?"−"+rm(s[8]):"–"}</td><td>−${rm(p.epf+p.socso+p.eis)}</td><td><b>${rm(p.net)}</b></td><td><button class="mini o" onclick="RD.slipM(${i})">Payslip</button></td></tr>`}).join("")}</table></div>`,
+ pay:()=>`<h1 class="t">Payroll</h1><p class="sub">December 2026 · OT 1.5× hourly · advance deducted. EPF/SOCSO/EIS shown as estimates.</p>${locSel()}
+ <div class="card scroll"><table class="tb"><tr><th>Staff</th><th>Basic</th><th>OT</th><th>Late days</th><th>Advance</th><th>EPF/SOCSO/EIS</th><th>Net</th><th></th></tr>
+ ${STAFF.map((s,i)=>[s,i]).filter(([s])=>inLoc(s[2])&&s[5]>0).map(([s,i])=>{const p=pay(s);return `<tr><td>${s[0]}<br><small style="color:var(--tx2)">${s[3]==="D"?`RM${s[4]} × ${s[5]} days`:"Monthly"}</small></td><td>${rm(p.basic)}</td><td>${s[6]}h · ${rm(p.otp)}</td><td>${s[7]?s[7]+(s[7]>1?" days":" day"):"–"}</td><td>${s[8]?"−"+rm(s[8]):"–"}</td><td>−${rm(p.epf+p.socso+p.eis)}</td><td><b>${rm(p.net)}</b></td><td><button class="mini o" onclick="RD.slipM(${i})">Payslip</button></td></tr>`}).join("")}</table></div>`,
  clock:()=>`<h1 class="t">Clock In</h1><p class="sub">Hi Siti! Scan the QR at your outlet, then take a selfie.</p>
  <div class="card" style="text-align:center"><div style="font-size:42px;font-weight:800;margin:8px 0" id="clk">${new Date().toLocaleTimeString("en-MY",{hour:"numeric",minute:"2-digit"})}</div><small style="color:var(--tx2)">Main Outlet · shift starts 10:00 am</small>
  <button class="bp" onclick="RD.clockIn()">📷 Scan QR & take selfie</button><button class="bp" style="background:var(--btn-l);color:var(--pri);margin-top:10px" onclick="RD.toast('👋 Clocked out (demo)')">Clock out</button></div>
@@ -301,7 +301,7 @@ const V={
  slip:()=>slipHTML(2)};
 function slipHTML(i){const s=STAFF[i],p=pay(s);const r=(a,b,c)=>`<div class="row"><span>${a}</span><b ${c?`style="color:var(--rd)"`:""}>${b}</b></div>`;
  return `<h1 class="t">Payslip</h1><p class="sub">${s[0]} · ${s[1]} · December 2026</p><div class="card">${r(s[3]==="D"?`Basic (RM${s[4]} × ${s[5]} days)`:"Basic salary",rm(p.basic))}${r(`Overtime (${s[6]}h × ${rm(p.hr*1.5)})`,rm(p.otp))}${r("<b>Gross</b>",rm(p.gross))}
- ${r("EPF (11%)","−"+rm(p.epf),1)}${r("SOCSO","−"+rm(p.socso),1)}${r("EIS","−"+rm(p.eis),1)}${s[7]?r(`Late (${s[7]} × RM${LATE_FINE})`,"−"+rm(p.lf),1):""}${s[8]?r("Advance","−"+rm(s[8]),1):""}${r("<b>Net pay</b>","<b>"+rm(p.net)+"</b>")}
+ ${r("EPF (11%)","−"+rm(p.epf),1)}${r("SOCSO","−"+rm(p.socso),1)}${r("EIS","−"+rm(p.eis),1)}${s[8]?r("Advance","−"+rm(s[8]),1):""}${r("<b>Net pay</b>","<b>"+rm(p.net)+"</b>")}
  <button class="bp" onclick="RD.toast('📄 PDF payslip downloaded (demo)')">Download PDF</button></div>`}
 window.RD={go,fill,toast,setLoc:l=>{loc=l;re()},
  addSale(){const v=[0,1,2,3].map(k=>+($("#s"+k).value||0));const a=v.reduce((x,y)=>x+y,0);if(!a){toast("Enter at least one amount");return}SAL.unshift({l:+$("#sl").value,v,a});store.set("rd_sales",SAL);toast("✅ Sales saved · dashboard updated");re()},
